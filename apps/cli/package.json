@@ -1,0 +1,31 @@
+{
+  "name": "@agent-mesh/cli",
+  "description": "命令行与守护装配根",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@agent-mesh/contracts": "7.8.0",
+    "@agent-mesh/store": "7.8.0",
+    "@agent-mesh/infra": "7.8.0",
+    "@agent-mesh/host": "7.8.0",
+    "@agent-mesh/tasks": "7.8.0",
+    "@agent-mesh/library": "7.8.0",
+    "@agent-mesh/shell": "7.8.0",
+    "@agent-mesh/transport-http": "7.8.0",
+    "@agent-mesh/transport-ipc": "7.8.0",
+    "@agent-mesh/transport-mcp": "7.8.0",
+    "@agent-mesh/base": "7.8.0",
+    "@agent-mesh/web": "7.8.0"
+  }
+}

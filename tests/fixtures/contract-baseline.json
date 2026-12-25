@@ -1,0 +1,772 @@
+{
+  "a2aMethods": [
+    "CancelTask",
+    "CreateTaskPushNotificationConfig",
+    "DeleteTaskPushNotificationConfig",
+    "GetExtendedAgentCard",
+    "GetTask",
+    "GetTaskPushNotificationConfig",
+    "ListTaskPushNotificationConfigs",
+    "ListTasks",
+    "SendMessage",
+    "mesh.approval.respond",
+    "mesh.command.forward",
+    "mesh.console.query",
+    "mesh.mcp.read",
+    "mesh.mcp.relay",
+    "mesh.models.list",
+    "mesh.node.agents",
+    "mesh.node.observe",
+    "mesh.notify.send",
+    "mesh.replica.changes",
+    "mesh.scheduler.policy.read",
+    "mesh.settings.read",
+    "mesh.shell.certify",
+    "mesh.shell.kill",
+    "mesh.skill.read",
+    "mesh.task.transcript"
+  ],
+  "agentCard": {
+    "capabilities": {
+      "extendedAgentCard": false,
+      "extensions": [
+        {
+          "description": "Node-attested caller in message.metadata.mesh.source",
+          "required": false,
+          "uri": "urn:agent-mesh:source:v1"
+        },
+        {
+          "description": "Node skill library with mesh.skill.read",
+          "required": false,
+          "uri": "urn:agent-mesh:skill:v1"
+        },
+        {
+          "description": "Node MCP library with mesh.mcp.read",
+          "required": false,
+          "uri": "urn:agent-mesh:mcp:v1"
+        },
+        {
+          "description": "Shared global settings with mesh.settings.read",
+          "required": false,
+          "uri": "urn:agent-mesh:settings:v1"
+        },
+        {
+          "description": "Task-scoped model selection in message.metadata.mesh.model",
+          "required": false,
+          "uri": "urn:agent-mesh:model-selection:v1"
+        }
+      ],
+      "pushNotifications": false,
+      "steer": false,
+      "streaming": false
+    },
+    "defaultInputModes": [
+      "text/plain"
+    ],
+    "defaultOutputModes": [
+      "text/plain"
+    ],
+    "description": "t3 agent hosted by a device Mesh",
+    "name": "test/one",
+    "securityRequirements": [
+      {
+        "schemes": {
+          "bearer": {
+            "list": []
+          }
+        }
+      }
+    ],
+    "securitySchemes": {
+      "bearer": {
+        "httpAuthSecurityScheme": {
+          "scheme": "Bearer"
+        }
+      }
+    },
+    "skills": [
+      {
+        "description": "general through one",
+        "id": "general",
+        "name": "general",
+        "tags": [
+          "general"
+        ]
+      }
+    ],
+    "supportedInterfaces": [
+      {
+        "protocolBinding": "JSONRPC",
+        "protocolVersion": "1.0",
+        "url": "<BASE_URL>/a2a/one"
+      }
+    ],
+    "version": "7.8.0"
+  },
+  "agentsListTool": {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "List authorized Agents with their Mesh identity, observed availability, capabilities and optional host identifier, plus self: the caller's own node and Agent ref (the caller is usually not in the list). Remote status is periodically synchronized; ready means the host reports that it can accept tasks.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {},
+      "required": [],
+      "type": "object"
+    },
+    "method": "agents.list",
+    "name": "agent_mesh_agents_list"
+  },
+  "assistantChannelStorage": [
+    {
+      "basis": "渠道状态，目录 0700、文件 0600",
+      "kind": "目录",
+      "name": "assistant/channels/",
+      "owner": "mesh-assistant",
+      "ownership": "自有",
+      "retention": "长期保留"
+    },
+    {
+      "basis": "渠道、web（网页附件）、outbox（执行方交回的文件）、sent（助理发出的文件）/ 北京日期，目录 0700、文件 0600",
+      "kind": "目录",
+      "name": "assistant/media/",
+      "owner": "mesh-assistant",
+      "ownership": "自有",
+      "retention": "30 天"
+    }
+  ],
+  "assistantVoiceStorage": [
+    {
+      "basis": "通话记录与投递标记，目录 0700、文件 0600",
+      "kind": "目录",
+      "name": "assistant/voice/",
+      "owner": "mesh-assistant",
+      "ownership": "自有",
+      "retention": "长期保留"
+    }
+  ],
+  "channelDefaults": {
+    "remoteSyncIntervalMs": 300000
+  },
+  "commandMethods": [
+    "agents.list",
+    "approval.respond",
+    "assistant.answer",
+    "assistant.file",
+    "assistant.memo",
+    "assistant.schedule",
+    "assistant.settings",
+    "assistant.turn",
+    "assistant.turn.stop",
+    "assistant.upload",
+    "assistant.view",
+    "assistant.voice.board",
+    "assistant.voice.open",
+    "assistant.voice.record",
+    "assistant.voice.tool",
+    "assistant.work.stop",
+    "channel.list",
+    "channel.sync",
+    "console.query",
+    "credential.list",
+    "credential.rotate",
+    "doctor",
+    "job.disable",
+    "job.enable",
+    "job.history",
+    "job.list",
+    "job.rollback",
+    "job.run",
+    "job.runs",
+    "job.set",
+    "job.show",
+    "mcp.list",
+    "mcp.login",
+    "mcp.logout",
+    "mcp.read",
+    "mcp.reinstall",
+    "mcp.relay",
+    "mcp.rollback",
+    "mcp.sync",
+    "mcp.update",
+    "models.list",
+    "notice.ack",
+    "notice.list",
+    "notice.post",
+    "notice.read",
+    "notify.send",
+    "peer.tasks",
+    "policy.history",
+    "policy.rollback",
+    "policy.set",
+    "policy.show",
+    "quota.list",
+    "scheduler.policy",
+    "session.info",
+    "settings.read",
+    "settings.reinstall",
+    "settings.rollback",
+    "settings.sync",
+    "settings.update",
+    "shell.exec",
+    "shell.kill",
+    "shell.open",
+    "shell.sessions",
+    "shell.transfer",
+    "skill.list",
+    "skill.read",
+    "skill.reinstall",
+    "skill.rollback",
+    "skill.sync",
+    "skill.update",
+    "task.cancel",
+    "task.events",
+    "task.get",
+    "task.input",
+    "task.list",
+    "task.push.create",
+    "task.push.delete",
+    "task.push.endpoint",
+    "task.push.get",
+    "task.push.list",
+    "task.request_input",
+    "task.send",
+    "task.wait"
+  ],
+  "database": {
+    "buckets": [
+      "approvals",
+      "assistant-actions",
+      "assistant-conversations",
+      "assistant-inbox",
+      "assistant-logs",
+      "assistant-notes",
+      "assistant-patrol",
+      "assistant-process",
+      "assistant-settings",
+      "assistant-todos",
+      "assistant-works",
+      "attempts",
+      "automation-job-state",
+      "automation-jobs",
+      "automation-jobs-versions",
+      "automation-notices",
+      "automation-runs",
+      "bindings",
+      "callbacks",
+      "contexts",
+      "controls",
+      "delegation-operations",
+      "delegations",
+      "diagnostics",
+      "dispatch",
+      "inbox",
+      "input-holds",
+      "mcp-distribution-failures",
+      "mcp-installations",
+      "mcp-tools",
+      "outbox",
+      "push",
+      "push-receipts",
+      "scheduler-policy",
+      "scheduler-policy-cache",
+      "scheduler-policy-versions",
+      "settings-installations",
+      "shell-live",
+      "shell-records",
+      "system",
+      "task-depth"
+    ],
+    "indexes": [
+      {
+        "name": "kv_phase",
+        "sql": "CREATE INDEX kv_phase ON kv(bucket, json_extract(value,'$.phase'))"
+      },
+      {
+        "name": "mcp_audit_ref",
+        "sql": "CREATE INDEX mcp_audit_ref ON mcp_audit(ref,seq)"
+      },
+      {
+        "name": "message_task",
+        "sql": "CREATE INDEX message_task ON messages(task)"
+      },
+      {
+        "name": "settings_audit_ref",
+        "sql": "CREATE INDEX settings_audit_ref ON settings_audit(ref,seq)"
+      },
+      {
+        "name": "skill_audit_ref",
+        "sql": "CREATE INDEX skill_audit_ref ON skill_audit(ref,seq)"
+      },
+      {
+        "name": "task_binding",
+        "sql": "CREATE INDEX task_binding ON tasks(binding)"
+      },
+      {
+        "name": "task_context",
+        "sql": "CREATE INDEX task_context ON tasks(context,agent)"
+      },
+      {
+        "name": "task_events",
+        "sql": "CREATE INDEX task_events ON events(task,seq)"
+      },
+      {
+        "name": "task_retention",
+        "sql": "CREATE INDEX task_retention ON tasks(state,updated,id)"
+      },
+      {
+        "name": "task_scope",
+        "sql": "CREATE INDEX task_scope ON tasks(agent,owner,updated DESC,id DESC)"
+      }
+    ],
+    "tables": [
+      "changes",
+      "events",
+      "kv",
+      "mcp_audit",
+      "messages",
+      "settings_audit",
+      "skill_audit",
+      "sqlite_sequence",
+      "tasks"
+    ],
+    "triggers": [
+      {
+        "name": "changes_kv_delete",
+        "sql": "CREATE TRIGGER changes_kv_delete AFTER DELETE ON kv WHEN OLD.bucket IN ('delegations','dispatch') BEGIN\n        DELETE FROM changes WHERE kind='kv:'||OLD.bucket AND key=OLD.key;\n        INSERT INTO changes(kind,key) VALUES('kv:'||OLD.bucket,OLD.key);\n      END"
+      },
+      {
+        "name": "changes_kv_insert",
+        "sql": "CREATE TRIGGER changes_kv_insert AFTER INSERT ON kv WHEN NEW.bucket IN ('delegations','dispatch') BEGIN\n        DELETE FROM changes WHERE kind='kv:'||NEW.bucket AND key=NEW.key;\n        INSERT INTO changes(kind,key) VALUES('kv:'||NEW.bucket,NEW.key);\n      END"
+      },
+      {
+        "name": "changes_kv_update",
+        "sql": "CREATE TRIGGER changes_kv_update AFTER UPDATE ON kv WHEN NEW.bucket IN ('delegations','dispatch') BEGIN\n        DELETE FROM changes WHERE kind='kv:'||NEW.bucket AND key=NEW.key;\n        INSERT INTO changes(kind,key) VALUES('kv:'||NEW.bucket,NEW.key);\n      END"
+      },
+      {
+        "name": "changes_shell_delete",
+        "sql": "CREATE TRIGGER changes_shell_delete AFTER DELETE ON kv WHEN OLD.bucket IN ('shell-records','shell-live') BEGIN\n        DELETE FROM changes WHERE kind='kv:'||OLD.bucket AND key=OLD.key;\n        INSERT INTO changes(kind,key) VALUES('kv:'||OLD.bucket,OLD.key);\n      END"
+      },
+      {
+        "name": "changes_shell_insert",
+        "sql": "CREATE TRIGGER changes_shell_insert AFTER INSERT ON kv WHEN NEW.bucket IN ('shell-records','shell-live') BEGIN\n        DELETE FROM changes WHERE kind='kv:'||NEW.bucket AND key=NEW.key;\n        INSERT INTO changes(kind,key) VALUES('kv:'||NEW.bucket,NEW.key);\n      END"
+      },
+      {
+        "name": "changes_shell_update",
+        "sql": "CREATE TRIGGER changes_shell_update AFTER UPDATE ON kv WHEN NEW.bucket IN ('shell-records','shell-live') BEGIN\n        DELETE FROM changes WHERE kind='kv:'||NEW.bucket AND key=NEW.key;\n        INSERT INTO changes(kind,key) VALUES('kv:'||NEW.bucket,NEW.key);\n      END"
+      },
+      {
+        "name": "changes_skill_audit_delete",
+        "sql": "CREATE TRIGGER changes_skill_audit_delete AFTER DELETE ON skill_audit BEGIN\n        DELETE FROM changes WHERE kind='skill_audit' AND key=CAST(OLD.seq AS TEXT);\n        INSERT INTO changes(kind,key) VALUES('skill_audit',OLD.seq);\n      END"
+      },
+      {
+        "name": "changes_skill_audit_insert",
+        "sql": "CREATE TRIGGER changes_skill_audit_insert AFTER INSERT ON skill_audit BEGIN\n        DELETE FROM changes WHERE kind='skill_audit' AND key=CAST(NEW.seq AS TEXT);\n        INSERT INTO changes(kind,key) VALUES('skill_audit',NEW.seq);\n      END"
+      },
+      {
+        "name": "changes_tasks_delete",
+        "sql": "CREATE TRIGGER changes_tasks_delete AFTER DELETE ON tasks BEGIN\n        DELETE FROM changes WHERE kind='task' AND key=OLD.id;\n        INSERT INTO changes(kind,key) VALUES('task',OLD.id);\n      END"
+      },
+      {
+        "name": "changes_tasks_insert",
+        "sql": "CREATE TRIGGER changes_tasks_insert AFTER INSERT ON tasks BEGIN\n        DELETE FROM changes WHERE kind='task' AND key=NEW.id;\n        INSERT INTO changes(kind,key) VALUES('task',NEW.id);\n      END"
+      },
+      {
+        "name": "changes_tasks_update",
+        "sql": "CREATE TRIGGER changes_tasks_update AFTER UPDATE ON tasks BEGIN\n        DELETE FROM changes WHERE kind='task' AND key=NEW.id;\n        INSERT INTO changes(kind,key) VALUES('task',NEW.id);\n      END"
+      }
+    ],
+    "userVersion": 202
+  },
+  "directoryAgentHost": "claude-code",
+  "driverDescribe": {
+    "t3": {
+      "apiVersion": "mesh.driver/2",
+      "cancel": true,
+      "effortSelection": true,
+      "input": true,
+      "inputModes": [
+        "text/plain"
+      ],
+      "kind": "t3",
+      "modelSelection": true,
+      "models": true,
+      "outputModes": [
+        "text/plain"
+      ],
+      "resume": true,
+      "steer": true,
+      "transcript": true
+    }
+  },
+  "mcpCalls": {
+    "config": {
+      "retentionDays": 30
+    },
+    "route": {
+      "operator": true,
+      "ownership": "shared",
+      "singleMesh": true
+    },
+    "storage": {
+      "basis": "UTC 日期文件名",
+      "kind": "目录",
+      "name": "mcp-calls/",
+      "owner": "mesh-library",
+      "ownership": "自有",
+      "retention": "默认 30 天"
+    }
+  },
+  "mcpReadTool": {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Read an MCP definition and its cached tools by name or ref. Shared definitions support historical versions. Version history and install status are returned only with details:true.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "details": {
+          "description": "Also return versions (history) and distributions (install status per host)",
+          "type": "boolean"
+        },
+        "name": {
+          "description": "MCP name; provide either name or ref",
+          "type": "string"
+        },
+        "ref": {
+          "description": "MCP name or ref from the list; provide either ref or name",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional SemVer version",
+          "type": "string"
+        }
+      },
+      "required": [],
+      "type": "object"
+    },
+    "method": "mcp.read",
+    "name": "agent_mesh_mcp_read"
+  },
+  "modelProvider": {
+    "caller": null,
+    "t3": "forbidden"
+  },
+  "modelsListTool": {
+    "annotations": {
+      "readOnlyHint": true
+    },
+    "description": "Read the target host configured models. Re-query before selecting a model for each new task. A host-cache source includes catalog freshness when available. default:true marks a known default; listing does not test availability. Each model’s efforts and defaultEffort are reported by the host.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "to": {
+          "description": "node/agent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "type": "object"
+    },
+    "method": "models.list",
+    "name": "agent_mesh_models_list"
+  },
+  "nodeBuildFields": {
+    "daemon": [
+      "commit",
+      "dirty",
+      "version"
+    ],
+    "mesh": [
+      "alias",
+      "commit",
+      "nodeId",
+      "version"
+    ]
+  },
+  "observeAgentHost": "claude-code",
+  "observeInfoFields": [
+    "agents",
+    "alias",
+    "authorizations",
+    "callers",
+    "counts",
+    "device",
+    "nodeId",
+    "version"
+  ],
+  "observeMcpDetail": {
+    "ownership": "owned",
+    "singleMesh": true
+  },
+  "observeSections": [
+    "audit",
+    "automation",
+    "channels",
+    "dispatch",
+    "events",
+    "info",
+    "mcpCalls",
+    "mcps",
+    "models",
+    "policy",
+    "settings",
+    "shell",
+    "skills",
+    "task",
+    "tasks",
+    "transcript"
+  ],
+  "observeSettingsInstallations": {
+    "ownership": "owned",
+    "replica": {
+      "intervalMs": 60000,
+      "params": {
+        "installationsOnly": true
+      }
+    }
+  },
+  "observeSnapshotParams": {
+    "mcps": {
+      "installationsOnly": true
+    },
+    "settings": {
+      "installationsOnly": true
+    },
+    "skills": {
+      "installationsOnly": true
+    }
+  },
+  "operatorOnlyCommands": [
+    "channel.list",
+    "channel.sync",
+    "credential.list",
+    "credential.rotate",
+    "doctor",
+    "job.disable",
+    "job.enable",
+    "job.rollback",
+    "job.run",
+    "job.set",
+    "mcp.login",
+    "mcp.logout",
+    "notice.ack",
+    "notice.post",
+    "peer.tasks",
+    "policy.rollback",
+    "policy.set",
+    "quota.list",
+    "shell.kill",
+    "shell.open",
+    "shell.sessions",
+    "task.push.create",
+    "task.push.delete",
+    "task.push.endpoint",
+    "task.push.get",
+    "task.push.list"
+  ],
+  "pluginCliHelp": [
+    "agent-mesh t3 auth login --config FILE (--origin ORIGIN | --callback URL)\nagent-mesh t3 auth status --config FILE\nagent-mesh t3 usage-token issue [--ttl 90d] [--force] [--dev] [--config FILE]\nagent-mesh t3 usage-token status|revoke [--config FILE]"
+  ],
+  "settingsTools": [
+    {
+      "annotations": {
+        "readOnlyHint": true
+      },
+      "description": "Read the shared global Markdown instructions. Version history and install status for configured Agents are returned only with details:true.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "description": "Also return versions (history) and installations (status per host)",
+            "type": "boolean"
+          },
+          "version": {
+            "description": "Optional historical SemVer version",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "settings.read",
+      "name": "agent_mesh_settings_read"
+    },
+    {
+      "description": "Publish global Markdown instructions to the shared library or remove them. Use text or delete:true. Managed sections are distributed only to configured targets.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "agentIds": {
+            "description": "Target agent scope tags",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "delete": {
+            "description": "Delete the global settings and version history",
+            "type": "boolean"
+          },
+          "meshIds": {
+            "description": "Target node scope tags",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "text": {
+            "description": "Markdown body without frontmatter or Mesh marker lines",
+            "type": "string"
+          },
+          "version": {
+            "description": "Optional new SemVer version",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "method": "settings.update",
+      "name": "agent_mesh_settings_update"
+    },
+    {
+      "description": "Roll back global settings to a published SemVer version.",
+      "inputSchema": {
+        "additionalProperties": false,
+        "properties": {
+          "version": {
+            "description": "Target SemVer version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "version"
+        ],
+        "type": "object"
+      },
+      "method": "settings.rollback",
+      "name": "agent_mesh_settings_rollback"
+    }
+  ],
+  "taskInputTool": {
+    "description": "Answer a task waiting for input, or add instructions to the same running task when the receiving Agent supports steer.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "ref": {
+          "description": "taskRef",
+          "type": "string"
+        },
+        "text": {
+          "description": "Additional input",
+          "type": "string"
+        },
+        "waitMs": {
+          "maximum": 600000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ref",
+        "text"
+      ],
+      "type": "object"
+    },
+    "method": "task.input",
+    "name": "agent_mesh_task_input"
+  },
+  "taskSendTool": {
+    "description": "Delegate a new task. Default to to:\"auto\"; use a specific target only when the user names it. Save taskRef/delegationRef. Pending is not success. With to:\"auto\" the target is unknown until the scheduler decides. If the brief or your preparation depends on the target machine (files to push, a worktree to create, absolute paths, platform-specific commands), first call with dryRun:true, prepare on the returned node, then call again with to:\"auto\" and decision:<decisionRef>. Otherwise send directly.",
+    "inputSchema": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation": {
+          "description": "Optional local conversation handle",
+          "type": "string"
+        },
+        "decision": {
+          "description": "decisionRef from a dryRun; dispatches exactly that decision. Single use, expires in 30 minutes, same sender only.",
+          "type": "string"
+        },
+        "dryRun": {
+          "description": "With auto only: decide without dispatching; returns decisionRef and schedulerDecision (target, node, platform, agent, model, effort, reason; effort null means the host default).",
+          "type": "boolean"
+        },
+        "model": {
+          "additionalProperties": false,
+          "properties": {
+            "effort": {
+              "description": "Optional reasoning effort; must be one of the model's efforts from agent_mesh_models_list",
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "id": {
+              "description": "Host configured model id",
+              "type": "string"
+            },
+            "provider": {
+              "description": "Required when the target host requires a provider",
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "type": "object"
+        },
+        "text": {
+          "description": "Task description",
+          "type": "string"
+        },
+        "to": {
+          "description": "\"auto\" (default) or \"auto:<prefix>\" lets the scheduler choose device, agent, model and reasoning effort; use node/agent only when the user names the target",
+          "type": "string"
+        },
+        "waitMs": {
+          "maximum": 600000,
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "to",
+        "text"
+      ],
+      "type": "object"
+    },
+    "method": "task.send",
+    "name": "agent_mesh_task_send"
+  },
+  "toolMethods": [
+    "agents.list",
+    "approval.respond",
+    "mcp.list",
+    "mcp.read",
+    "mcp.rollback",
+    "mcp.update",
+    "models.list",
+    "notify.send",
+    "scheduler.policy",
+    "settings.read",
+    "settings.rollback",
+    "settings.update",
+    "shell.exec",
+    "shell.transfer",
+    "skill.list",
+    "skill.read",
+    "skill.rollback",
+    "skill.update",
+    "task.cancel",
+    "task.get",
+    "task.input",
+    "task.list",
+    "task.request_input",
+    "task.send",
+    "task.wait"
+  ]
+}

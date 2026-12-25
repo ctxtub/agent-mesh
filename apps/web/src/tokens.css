@@ -1,0 +1,397 @@
+@import "tailwindcss" source(none);
+
+/* 设计变量分三层：
+   1. 基础值   --palette-* 色板、--scale-* 尺寸、--value-* 字体与阴影。只在本文件里引用，暗色主题也只改这一层。
+   2. 语义变量 按用途命名，页面样式和组件都用它，或用下面登记的 Tailwind 工具类。
+   3. 组件变量 只给一种组件用的取值。
+   新颜色先在基础值里写齐两种主题，再给它一个用途。 */
+
+/* ── 1. 基础值 ─────────────────────────────────────────── */
+:root {
+  --palette-white: #fff;
+  --palette-mark: #2f6bed;
+  --palette-bg: #f4f4f5;
+  --palette-panel: #fff;
+  --palette-panel-soft: #fafafa;
+  --palette-panel-raised: #fff;
+  --palette-inset: #fafafa;
+  --palette-popover: #fff;
+  --palette-muted-surface: #f4f4f5;
+  --palette-secondary: #f4f4f5;
+  --palette-code: #f4f4f5;
+  --palette-hover: #f8f8f9;
+  --palette-fill: rgba(9,9,11,.04);
+  --palette-fill-strong: rgba(9,9,11,.06);
+  --palette-overlay: rgba(9,9,11,.3);
+  --palette-line: #e4e4e7;
+  --palette-line-strong: #d4d4d8;
+  --palette-row-line: #f0f0f2;
+  --palette-border: #e4e4e7;
+  --palette-input: #e4e4e7;
+  --palette-hairline: rgba(9,9,11,.04);
+  --palette-hairline-strong: rgba(9,9,11,.06);
+  --palette-ink: #18181b;
+  --palette-muted: #71717a;
+  --palette-subtle: #a1a1aa;
+  --palette-accent: #4f46e5;
+  --palette-accent-soft: rgba(79,70,229,.08);
+  --palette-accent-ink: #4338ca;
+  --palette-ring: rgba(79,70,229,.25);
+  --palette-primary: #4f46e5;
+  --palette-destructive: #dc2626;
+  --palette-ok: #067647;
+  --palette-ok-bg: #ecfdf3;
+  --palette-ok-dot: #17b26a;
+  --palette-ok-ring: rgba(23,178,106,.22);
+  --palette-run-bg: #eef2ff;
+  --palette-run-dot: #6366f1;
+  --palette-run-ring: rgba(99,102,241,.22);
+  --palette-warn: #b54708;
+  --palette-warn-bg: #fffaeb;
+  --palette-warn-dot: #f79009;
+  --palette-warn-ring: rgba(247,144,9,.25);
+  --palette-bad: #b42318;
+  --palette-bad-bg: #fef3f2;
+  --palette-bad-dot: #f04438;
+  --palette-bad-ring: rgba(240,68,56,.2);
+  --palette-na: #52525b;
+  --palette-na-bg: #f4f4f5;
+  --palette-na-ring: rgba(113,113,122,.18);
+  --palette-node-0: #7048e8;
+  --palette-node-1: #0c8599;
+  --palette-node-2: #d6336c;
+  --palette-node-3: #a15c22;
+  --palette-node-4: #7c8898;
+  --palette-node-5: #ae3ec9;
+  --palette-av-surface: #f4f4f5;
+  --palette-av-ring: #e4e4e7;
+
+  --scale-type-11: 11px;
+  --scale-type-12: 12px;
+  --scale-type-13: 13px;
+  --scale-type-14: 14px;
+  --scale-type-16: 16px;
+  --scale-type-20: 20px;
+  --scale-type-28: 28px;
+  --scale-radius-4: 4px;
+  --scale-radius-8: 8px;
+  --scale-radius-12: 12px;
+  --scale-radius-16: 16px;
+  --scale-radius-24: 24px;
+  --scale-radius-999: 999px;
+
+  --value-font-sans: "Inter Variable",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",system-ui,sans-serif;
+  --value-font-mono: ui-monospace,"SFMono-Regular","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --value-shadow-card: 0 1px 2px rgba(9,9,11,.05);
+  --value-shadow-control: 0 1px 2px rgba(9,9,11,.08),0 0 0 1px rgba(9,9,11,.04);
+  --value-shadow-raised: 0 4px 12px -2px rgba(9,9,11,.08),0 2px 4px -2px rgba(9,9,11,.06);
+  --value-shadow-panel: 0 0 0 1px rgba(9,9,11,.05),0 1px 2px rgba(9,9,11,.04),0 8px 24px -12px rgba(9,9,11,.08);
+  --value-shadow-sheet: 0 24px 64px -16px rgba(9,9,11,.28);
+  --value-shadow-av-node: 0 1px 2px rgba(9,9,11,.08);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --palette-bg: #09090b;
+  --palette-panel: #18181b;
+  --palette-panel-soft: #1f1f23;
+  --palette-panel-raised: rgba(255,255,255,.1);
+  --palette-inset: rgba(255,255,255,.04);
+  --palette-popover: #1c1c20;
+  --palette-muted-surface: #232327;
+  --palette-secondary: #27272a;
+  --palette-code: #111113;
+  --palette-hover: #1e1e22;
+  --palette-fill: rgba(255,255,255,.05);
+  --palette-fill-strong: rgba(255,255,255,.08);
+  --palette-overlay: rgba(0,0,0,.6);
+  --palette-line: #2a2a2f;
+  --palette-line-strong: #3f3f46;
+  --palette-row-line: rgba(255,255,255,.06);
+  --palette-border: rgba(255,255,255,.08);
+  --palette-input: rgba(255,255,255,.1);
+  --palette-hairline: rgba(255,255,255,.06);
+  --palette-hairline-strong: rgba(255,255,255,.1);
+  --palette-ink: #fafafa;
+  --palette-muted: #a1a1aa;
+  --palette-subtle: #71717a;
+  --palette-accent: #818cf8;
+  --palette-accent-soft: rgba(129,140,248,.14);
+  --palette-accent-ink: #a5b4fc;
+  --palette-ring: rgba(129,140,248,.35);
+  --palette-primary: #6366f1;
+  --palette-destructive: #ef4444;
+  --palette-ok: #75e0a7;
+  --palette-ok-bg: rgba(23,178,106,.14);
+  --palette-ok-dot: #47cd89;
+  --palette-ok-ring: rgba(71,205,137,.22);
+  --palette-run-bg: rgba(99,102,241,.18);
+  --palette-run-dot: #818cf8;
+  --palette-run-ring: rgba(129,140,248,.25);
+  --palette-warn: #fec84b;
+  --palette-warn-bg: rgba(247,144,9,.14);
+  --palette-warn-dot: #fdb022;
+  --palette-warn-ring: rgba(253,176,34,.22);
+  --palette-bad: #fda29b;
+  --palette-bad-bg: rgba(240,68,56,.15);
+  --palette-bad-dot: #f97066;
+  --palette-bad-ring: rgba(249,112,102,.25);
+  --palette-na: #a1a1aa;
+  --palette-na-bg: rgba(161,161,170,.12);
+  --palette-na-ring: rgba(161,161,170,.18);
+  --palette-node-0: #9775fa;
+  --palette-node-1: #3bc9db;
+  --palette-node-2: #f06595;
+  --palette-node-3: #d9915b;
+  --palette-node-4: #a3adb9;
+  --palette-node-5: #da77f2;
+  --palette-av-surface: rgba(255,255,255,.06);
+  --palette-av-ring: rgba(255,255,255,.11);
+  --value-shadow-card: 0 0 0 1px rgba(255,255,255,.02),0 1px 2px rgba(0,0,0,.4);
+  --value-shadow-control: 0 1px 2px rgba(0,0,0,.5);
+  --value-shadow-raised: 0 0 0 1px rgba(255,255,255,.04),0 8px 24px -4px rgba(0,0,0,.6);
+  --value-shadow-panel: 0 0 0 1px rgba(255,255,255,.08),0 8px 32px -8px rgba(0,0,0,.7);
+  --value-shadow-sheet: 0 24px 64px -12px rgba(0,0,0,.8);
+  --value-shadow-av-node: 0 1px 2px rgba(0,0,0,.4);
+}
+
+/* ── 2. 语义变量 ───────────────────────────────────────── */
+:root {
+  color-scheme: light;
+  --safe-top:env(safe-area-inset-top, 0px);
+  --safe-right:env(safe-area-inset-right, 0px);
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+  --safe-left:env(safe-area-inset-left, 0px);
+
+  /* 底面 */
+  --bg: var(--palette-bg);
+  --panel: var(--palette-panel);
+  --panel-soft: var(--palette-panel-soft);
+  --panel-raised: var(--palette-panel-raised);
+  --inset: var(--palette-inset);
+  --code: var(--palette-code);
+  --hover: var(--palette-hover);
+  --fill: var(--palette-fill);
+  --fill-strong: var(--palette-fill-strong);
+  --overlay: var(--palette-overlay);
+  /* 描边 */
+  --line: var(--palette-line);
+  --line-strong: var(--palette-line-strong);
+  --row-line: var(--palette-row-line);
+  --hairline: var(--palette-hairline);
+  --hairline-strong: var(--palette-hairline-strong);
+  /* 文字 */
+  --ink: var(--palette-ink);
+  --muted: var(--palette-muted);
+  --subtle: var(--palette-subtle);
+  --on-solid: var(--palette-white);
+  /* 操作与焦点 */
+  --accent: var(--palette-accent);
+  --accent-soft: var(--palette-accent-soft);
+  --accent-ink: var(--palette-accent-ink);
+  --ring: var(--palette-ring);
+  /* 五态：文字、底色、圆点、描边 */
+  --ok: var(--palette-ok);
+  --ok-bg: var(--palette-ok-bg);
+  --ok-dot: var(--palette-ok-dot);
+  --ok-ring: var(--palette-ok-ring);
+  --run: var(--palette-accent-ink);
+  --run-bg: var(--palette-run-bg);
+  --run-dot: var(--palette-run-dot);
+  --run-ring: var(--palette-run-ring);
+  --warn: var(--palette-warn);
+  --warn-bg: var(--palette-warn-bg);
+  --warn-dot: var(--palette-warn-dot);
+  --warn-ring: var(--palette-warn-ring);
+  --bad: var(--palette-bad);
+  --bad-bg: var(--palette-bad-bg);
+  --bad-dot: var(--palette-bad-dot);
+  --bad-ring: var(--palette-bad-ring);
+  --na: var(--palette-na);
+  --na-bg: var(--palette-na-bg);
+  --na-dot: var(--palette-subtle);
+  --na-ring: var(--palette-na-ring);
+  /* 节点识别色 */
+  --node-0: var(--palette-node-0);
+  --node-1: var(--palette-node-1);
+  --node-2: var(--palette-node-2);
+  --node-3: var(--palette-node-3);
+  --node-4: var(--palette-node-4);
+  --node-5: var(--palette-node-5);
+  /* 字体、字号与行高 */
+  --font-sans: var(--value-font-sans);
+  --font-mono: var(--value-font-mono);
+  --type-2xs: var(--scale-type-11);
+  --type-ui-caption: var(--scale-type-12);
+  --type-ui: var(--scale-type-13);
+  --type-ui-body: var(--scale-type-14);
+  --type-ui-title: var(--scale-type-16);
+  --type-ui-heading: var(--scale-type-20);
+  --type-ui-stat: var(--scale-type-28);
+  --leading-body: 1.5;
+  --leading-heading: 1.4;
+  --leading-stat: 1.2;
+  /* 间距 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  /* 圆角 */
+  --corner-sm: var(--scale-radius-4);
+  --corner-md: var(--scale-radius-8);
+  --corner-lg: var(--scale-radius-12);
+  --corner-xl: var(--scale-radius-16);
+  --corner-2xl: var(--scale-radius-24);
+  --corner-pill: var(--scale-radius-999);
+  /* 阴影，由低到高 */
+  --elevation-card: var(--value-shadow-card);
+  --elevation-control: var(--value-shadow-control);
+  --elevation-raised: var(--value-shadow-raised);
+  --elevation-panel: var(--value-shadow-panel);
+  --elevation-sheet: var(--value-shadow-sheet);
+  /* 层级 */
+  --z-dropdown: 10;
+  --z-sticky: 30;
+  --z-drawer: 50;
+  --z-overlay: 59;
+  --z-popover: 80;
+}
+
+/* ── 3. 组件变量 ───────────────────────────────────────── */
+:root {
+  /* 控件高度与图标 */
+  --control-h-sm: 32px;
+  --control-h: 36px;
+  --control-h-nav: 36px;
+  --control-h-touch: 44px;
+  --topbar-pill-h: 28px;
+  --icon-xs: 12px;
+  --icon-sm: 14px;
+  --icon-md: 16px;
+  --icon-lg: 20px;
+  /* 品牌标志：两种主题同色 */
+  --mark: var(--palette-mark);
+  --mark-ink: var(--palette-white);
+  --mark-size: 28px;
+  /* 头像 */
+  --av-surface: var(--palette-av-surface);
+  --av-ring: var(--palette-av-ring);
+  --av-node-shadow: var(--value-shadow-av-node);
+  /* 主从页左侧列表、详情抽屉、任务详情侧栏和助理面板的宽度 */
+  --list-w: clamp(380px,32vw,440px);
+  --drawer-w: 640px;
+  --drawer-w-wide: clamp(640px,64vw,820px);
+  --inspector-w: 360px;
+  --assistant-w: 480px;
+  /* shadcn 组件的约定名称 */
+  --background: var(--panel);
+  --foreground: var(--ink);
+  --card: var(--panel);
+  --popover: var(--palette-popover);
+  --popover-foreground: var(--ink);
+  --primary: var(--palette-primary);
+  --primary-foreground: var(--on-solid);
+  --secondary: var(--palette-secondary);
+  --secondary-foreground: var(--ink);
+  --ui-muted: var(--palette-muted-surface);
+  --ui-accent: var(--palette-secondary);
+  --ui-accent-foreground: var(--ink);
+  --destructive: var(--palette-destructive);
+  --border: var(--palette-border);
+  --input: var(--palette-input);
+}
+
+/* 登记成 Tailwind 工具类。内置的字号、圆角和阴影名也指到同一组取值。 */
+@theme inline {
+  --color-background:var(--background);
+  --color-foreground:var(--foreground);
+  --color-card:var(--card);
+  --color-popover:var(--popover);
+  --color-popover-foreground:var(--popover-foreground);
+  --color-primary:var(--primary);
+  --color-primary-foreground:var(--primary-foreground);
+  --color-secondary:var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:var(--ui-muted);
+  --color-muted-foreground:var(--muted);
+  --color-accent:var(--ui-accent);
+  --color-accent-foreground:var(--ui-accent-foreground);
+  --color-destructive:var(--destructive);
+  --color-border:var(--border);
+  --color-input:var(--input);
+  --color-ring:var(--accent);
+  --color-brand:var(--accent);
+  --color-brand-soft:var(--accent-soft);
+  --color-accent-ink:var(--accent-ink);
+  --color-canvas:var(--bg);
+  --color-panel:var(--panel);
+  --color-panel-soft:var(--panel-soft);
+  --color-panel-raised:var(--panel-raised);
+  --color-inset:var(--inset);
+  --color-code:var(--code);
+  --color-hover:var(--hover);
+  --color-fill:var(--fill);
+  --color-fill-strong:var(--fill-strong);
+  --color-overlay:var(--overlay);
+  --color-line:var(--line);
+  --color-line-strong:var(--line-strong);
+  --color-row-line:var(--row-line);
+  --color-hairline:var(--hairline);
+  --color-hairline-strong:var(--hairline-strong);
+  --color-subtle:var(--subtle);
+  --color-on-solid:var(--on-solid);
+  --color-ok:var(--ok);--color-ok-bg:var(--ok-bg);--color-ok-dot:var(--ok-dot);--color-ok-ring:var(--ok-ring);
+  --color-bad:var(--bad);--color-bad-bg:var(--bad-bg);--color-bad-dot:var(--bad-dot);--color-bad-ring:var(--bad-ring);
+  --color-warn:var(--warn);--color-warn-bg:var(--warn-bg);--color-warn-dot:var(--warn-dot);--color-warn-ring:var(--warn-ring);
+  --color-run:var(--run);--color-run-bg:var(--run-bg);--color-run-dot:var(--run-dot);--color-run-ring:var(--run-ring);
+  --color-na:var(--na);--color-na-bg:var(--na-bg);--color-na-dot:var(--na-dot);--color-na-ring:var(--na-ring);
+  --color-node-0:var(--node-0);--color-node-1:var(--node-1);--color-node-2:var(--node-2);
+  --color-node-3:var(--node-3);--color-node-4:var(--node-4);--color-node-5:var(--node-5);
+  --radius-xs:var(--corner-sm);
+  --radius-sm:var(--corner-sm);
+  --radius-md:var(--corner-md);
+  --radius-lg:var(--corner-lg);
+  --radius-xl:var(--corner-xl);
+  --radius-2xl:var(--corner-xl);
+  --radius-3xl:var(--corner-2xl);
+  --shadow-xs:var(--elevation-card);
+  --shadow-sm:var(--elevation-card);
+  --shadow-card:var(--elevation-card);
+  --shadow-control:var(--elevation-control);
+  --shadow-md:var(--elevation-raised);
+  --shadow-lg:var(--elevation-raised);
+  --shadow-lift:var(--elevation-raised);
+  --shadow-sheet:var(--elevation-sheet);
+  --text-xs: var(--type-ui-caption);
+  --text-xs--line-height: var(--leading-body);
+  --text-sm: var(--type-ui-body);
+  --text-sm--line-height: var(--leading-body);
+  --text-base: var(--type-ui-title);
+  --text-base--line-height: var(--leading-body);
+  --text-lg: var(--type-ui-title);
+  --text-lg--line-height: var(--leading-body);
+  --text-xl: var(--type-ui-heading);
+  --text-xl--line-height: var(--leading-heading);
+  --text-2xs: var(--type-2xs);
+  --text-2xs--line-height: var(--leading-body);
+  --text-ui-caption: var(--type-ui-caption);
+  --text-ui-caption--line-height: var(--leading-body);
+  --text-ui: var(--type-ui);
+  --text-ui--line-height: var(--leading-body);
+  --text-ui-body: var(--type-ui-body);
+  --text-ui-body--line-height: var(--leading-body);
+  --text-ui-title: var(--type-ui-title);
+  --text-ui-title--line-height: var(--leading-body);
+  --text-ui-heading: var(--type-ui-heading);
+  --text-ui-heading--line-height: var(--leading-heading);
+  --text-ui-stat: var(--type-ui-stat);
+  --text-ui-stat--line-height: var(--leading-stat);
+  --spacing-icon-xs: var(--icon-xs);
+  --spacing-icon-sm: var(--icon-sm);
+  --spacing-icon-md: var(--icon-md);
+  --spacing-icon-lg: var(--icon-lg);
+}

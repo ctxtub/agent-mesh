@@ -1,0 +1,22 @@
+{
+  "name": "@agent-mesh/transport-mcp",
+  "description": "MCP 服务端：本机宿主用的 stdio，和公网入口",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@agent-mesh/contracts": "7.8.0",
+    "@agent-mesh/infra": "7.8.0",
+    "@agent-mesh/sdk": "7.8.0"
+  }
+}

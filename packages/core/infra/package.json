@@ -1,0 +1,23 @@
+{
+  "name": "@agent-mesh/infra",
+  "description": "密钥、配置外壳、IPC、节点请求、文件和诊断",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./config": {
+      "types": "./lib/types/config/index.d.ts",
+      "default": "./lib/config/index.js"
+    },
+    "./*": {
+      "types": "./lib/types/*.d.ts",
+      "default": "./lib/*.js"
+    }
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@agent-mesh/contracts": "7.8.0",
+    "@sinclair/typebox": "0.34.52"
+  }
+}

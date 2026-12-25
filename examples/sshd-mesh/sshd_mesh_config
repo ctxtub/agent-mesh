@@ -1,0 +1,44 @@
+# Agent Mesh 专用 sshd 实例的配置，由 examples/sshd-mesh/install.sh 渲染到 /etc/ssh/sshd_mesh_config。
+# 与系统 sshd 互不影响：不 Include 系统配置，端口和主机密钥独立，只收证书，登录强制进入 gate。
+Port @PORT@
+ListenAddress @LISTEN_ADDR@
+AddressFamily inet
+PidFile @PIDFILE@
+HostKey @MESH_DIR@/ssh_host_ed25519_key
+
+# 认证：只接受本节点 mesh CA 签发的用户证书。
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+ChallengeResponseAuthentication no
+PermitEmptyPasswords no
+PubkeyAuthentication yes
+AuthorizedKeysFile none
+TrustedUserCAKeys @MESH_DIR@/trusted_cas
+AuthorizedPrincipalsFile @MESH_DIR@/principals/%u
+PermitRootLogin prohibit-password
+HostbasedAuthentication no
+IgnoreRhosts yes
+KerberosAuthentication no
+GSSAPIAuthentication no
+@USEPAM@
+
+# gate 需要 SSH_USER_AUTH 解析证书 key ID。
+ExposeAuthInfo yes
+ForceCommand @GATE@
+PermitUserRC no
+
+# 转发与隧道全部关闭（证书侧另有 no-*-forwarding 临界约束，纵深重复一遍）。
+AllowTcpForwarding no
+AllowAgentForwarding no
+X11Forwarding no
+PermitTunnel no
+GatewayPorts no
+AllowStreamLocalForwarding no
+DisableForwarding yes
+PermitListen none
+PermitOpen none
+
+# 会话与日志。
+ClientAliveInterval 60
+ClientAliveCountMax 3
+LogLevel VERBOSE

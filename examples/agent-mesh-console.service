@@ -1,0 +1,22 @@
+# Systemd template for the public-entry console: agent-mesh web --public.
+# The console listens with HTTPS on a loopback port; Cloudflare Tunnel forwards the public domain to it and
+# Cloudflare Access sits in front. Every request is checked against the Access JWT (console.public.access).
+# Replace every placeholder before installing this unit.
+[Unit]
+Description=Agent Mesh Console (public entry)
+After=network-online.target agent-mesh.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Reads the origin key configured in console.public.tls.key (root-only on this host).
+User=root
+WorkingDirectory=/ABS/REPO
+# Secrets live in /ABS/PRIVATE/mesh.env (next to mesh.json, mode 0600); the daemon loads it itself.
+ExecStart=/ABS/NODE /ABS/REPO/bin/agent-mesh.mjs web --config /ABS/PRIVATE/mesh.json --public
+Restart=always
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

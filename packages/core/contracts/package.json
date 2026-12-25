@@ -1,0 +1,18 @@
+{
+  "name": "@agent-mesh/contracts",
+  "description": "命令与工具契约、转录、驱动、渠道和存储登记的形状",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./*": {
+      "types": "./lib/types/*.d.ts",
+      "default": "./lib/*.js"
+    }
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@sinclair/typebox": "0.34.52"
+  }
+}

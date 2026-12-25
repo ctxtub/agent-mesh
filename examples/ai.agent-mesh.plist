@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Manual macOS deployment template. Replace every placeholder; not installed by this project.
+     Install as ~/Library/LaunchAgents/ai.agent-mesh.plist, then:
+       launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/ai.agent-mesh.plist
+     Secrets live in /ABS/PRIVATE/mesh.env (next to mesh.json, mode 0600); the daemon loads it itself. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>ai.agent-mesh</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/ABS/NODE</string>
+		<string>/ABS/REPO/bin/agent-mesh.mjs</string>
+		<string>start</string>
+		<string>--config</string>
+		<string>/ABS/PRIVATE/mesh.json</string>
+	</array>
+	<key>WorkingDirectory</key>
+	<string>/ABS/REPO</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Umask</key>
+	<integer>63</integer>
+	<key>StandardOutPath</key>
+	<string>/ABS/PRIVATE/logs/agent-mesh.out.log</string>
+	<key>StandardErrorPath</key>
+	<string>/ABS/PRIVATE/logs/agent-mesh.err.log</string>
+</dict>
+</plist>

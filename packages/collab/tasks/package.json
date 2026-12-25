@@ -1,0 +1,30 @@
+{
+  "name": "@agent-mesh/tasks",
+  "description": "接单与执行：任务引擎、审批、会话、转录和推送",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1"
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@agent-mesh/contracts": "7.8.0",
+    "@agent-mesh/store": "7.8.0",
+    "@agent-mesh/infra": "7.8.0",
+    "@agent-mesh/host": "7.8.0",
+    "@sinclair/typebox": "0.34.52"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1"
+  }
+}

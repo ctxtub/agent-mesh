@@ -1,0 +1,40 @@
+{
+  "name": "@agent-mesh/base",
+  "description": "守护默认的插件清单与挂载顺序",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@agent-mesh/contracts": "7.8.0",
+    "@agent-mesh/host": "7.8.0",
+    "@agent-mesh/tasks": "7.8.0",
+    "@agent-mesh/delegation": "7.8.0",
+    "@agent-mesh/models": "7.8.0",
+    "@agent-mesh/dispatch": "7.8.0",
+    "@agent-mesh/notify": "7.8.0",
+    "@agent-mesh/library": "7.8.0",
+    "@agent-mesh/shell": "7.8.0",
+    "@agent-mesh/automation": "7.8.0",
+    "@agent-mesh/brain": "7.8.0",
+    "@agent-mesh/assistant": "7.8.0",
+    "@agent-mesh/adapter-kit": "7.8.0",
+    "@agent-mesh/adapter-t3": "7.8.0",
+    "@agent-mesh/adapter-caller": "7.8.0",
+    "@agent-mesh/channel-feishu": "7.8.0",
+    "@agent-mesh/channel-wechat": "7.8.0",
+    "@agent-mesh/voice-gemini": "7.8.0",
+    "@agent-mesh/transport-http": "7.8.0",
+    "@agent-mesh/transport-ipc": "7.8.0",
+    "@agent-mesh/infra": "7.8.0"
+  }
+}

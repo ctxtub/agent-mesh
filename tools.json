@@ -1,0 +1,810 @@
+[
+  {
+    "name": "agent_mesh_dispatch_policy",
+    "method": "scheduler.policy",
+    "description": "读取公共调度策略（全网一份、主节点权威维护，从节点读同步缓存）及各可派发 Agent 已安装的技能名。用户要求自己选目标时先读它；to: \"auto\" 失败时把原因告诉用户，不据此自行改派。只读，无参数，不返回密钥和接口地址；返回含 version/updatedAt/source/syncedAt（策略版本与同步来源）。策略里 agents 的键 `*/agentId` 是所有设备上该 Agent 的共用条目，精确键 `节点/agentId` 只按字段覆盖共用条目，没写的字段沿用共用条目。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_agents_list",
+    "method": "agents.list",
+    "description": "List authorized Agents with their Mesh identity, observed availability, capabilities and optional host identifier, plus self: the caller's own node and Agent ref (the caller is usually not in the list). Remote status is periodically synchronized; ready means the host reports that it can accept tasks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_models_list",
+    "method": "models.list",
+    "description": "Read the target host configured models. Re-query before selecting a model for each new task. A host-cache source includes catalog freshness when available. default:true marks a known default; listing does not test availability. Each model’s efforts and defaultEffort are reported by the host.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "description": "node/agent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_task_send",
+    "method": "task.send",
+    "description": "Delegate a new task. Default to to:\"auto\"; use a specific target only when the user names it. Save taskRef/delegationRef. Pending is not success. With to:\"auto\" the target is unknown until the scheduler decides. If the brief or your preparation depends on the target machine (files to push, a worktree to create, absolute paths, platform-specific commands), first call with dryRun:true, prepare on the returned node, then call again with to:\"auto\" and decision:<decisionRef>. Otherwise send directly.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "description": "\"auto\" (default) or \"auto:<prefix>\" lets the scheduler choose device, agent, model and reasoning effort; use node/agent only when the user names the target",
+          "type": "string"
+        },
+        "dryRun": {
+          "description": "With auto only: decide without dispatching; returns decisionRef and schedulerDecision (target, node, platform, agent, model, effort, reason; effort null means the host default).",
+          "type": "boolean"
+        },
+        "decision": {
+          "description": "decisionRef from a dryRun; dispatches exactly that decision. Single use, expires in 30 minutes, same sender only.",
+          "type": "string"
+        },
+        "text": {
+          "description": "Task description",
+          "type": "string"
+        },
+        "conversation": {
+          "description": "Optional local conversation handle",
+          "type": "string"
+        },
+        "model": {
+          "additionalProperties": false,
+          "type": "object",
+          "required": [
+            "id"
+          ],
+          "properties": {
+            "id": {
+              "description": "Host configured model id",
+              "type": "string"
+            },
+            "provider": {
+              "description": "Required when the target host requires a provider",
+              "type": "string"
+            },
+            "effort": {
+              "minLength": 1,
+              "maxLength": 64,
+              "description": "Optional reasoning effort; must be one of the model's efforts from agent_mesh_models_list",
+              "type": "string"
+            }
+          }
+        },
+        "waitMs": {
+          "minimum": 0,
+          "maximum": 600000,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "to",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_task_get",
+    "method": "task.get",
+    "description": "Query the target task; errors are returned directly. Set refresh:false to read the local record, including uncertain dispatches. Set compact:true to omit history and artifacts; the final reply is kept as task.reply. Use steps for execution progress; raw only diagnoses mappings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "description": "Execution progress: latest N rows, or all for forward pagination.",
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "const": "all",
+              "type": "string"
+            }
+          ]
+        },
+        "after": {
+          "minimum": 0,
+          "description": "Sequence cursor; only valid with steps: all.",
+          "type": "integer"
+        },
+        "raw": {
+          "description": "Include native data only when diagnosing display mappings.",
+          "type": "boolean"
+        },
+        "ref": {
+          "description": "taskRef or delegationRef",
+          "type": "string"
+        },
+        "refresh": {
+          "type": "boolean"
+        },
+        "compact": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_task_input",
+    "method": "task.input",
+    "description": "Answer a task waiting for input, or add instructions to the same running task when the receiving Agent supports steer.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "description": "taskRef",
+          "type": "string"
+        },
+        "text": {
+          "description": "Additional input",
+          "type": "string"
+        },
+        "waitMs": {
+          "minimum": 0,
+          "maximum": 600000,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "ref",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_approval_respond",
+    "method": "approval.respond",
+    "description": "Decide a pending host operation approval for your delegated task. Inspect task.metadata.approval and the original user authorization. This is not task completion; wait/get the host final result afterward. The request grant describes the exact approval scope.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "description": "taskRef",
+          "type": "string"
+        },
+        "approvalId": {
+          "description": "Exact pending approval id",
+          "type": "string"
+        },
+        "decision": {
+          "enum": [
+            "approve",
+            "decline"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref",
+        "approvalId",
+        "decision"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_task_cancel",
+    "method": "task.cancel",
+    "description": "Request execution cancellation; does not roll back side effects.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "description": "taskRef",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_task_wait",
+    "method": "task.wait",
+    "description": "Wait for an existing task. Timeout does not cancel or resubmit. Max timeout is 600s; compact:true is recommended for long tasks. Use steps for execution progress; raw only diagnoses mappings.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "description": "taskRef",
+          "type": "string"
+        },
+        "steps": {
+          "description": "Execution progress: latest N rows, or all for forward pagination.",
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "const": "all",
+              "type": "string"
+            }
+          ]
+        },
+        "after": {
+          "minimum": 0,
+          "description": "Sequence cursor; only valid with steps: all.",
+          "type": "integer"
+        },
+        "raw": {
+          "description": "Include native data only when diagnosing display mappings.",
+          "type": "boolean"
+        },
+        "timeoutMs": {
+          "minimum": 0,
+          "maximum": 600000,
+          "type": "integer"
+        },
+        "compact": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_task_list",
+    "method": "task.list",
+    "description": "List the tasks you have delegated, most recently active first, with state and a reply excerpt. Use it to find a lost taskRef or to check for results that arrived later; read the full result with agent_mesh_task_get.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "pending",
+            "completed",
+            "failed",
+            "canceled",
+            "uncertain",
+            "input-required",
+            "auth-required"
+          ],
+          "description": "Only tasks in this state",
+          "type": "string"
+        },
+        "limit": {
+          "minimum": 1,
+          "maximum": 200,
+          "default": 20,
+          "type": "integer"
+        },
+        "cursor": {
+          "minimum": 0,
+          "description": "nextCursor from the previous page",
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_skill_list",
+    "method": "skill.list",
+    "description": "List shared skill packages on this node (name, description, version, size, updated). Environment requirements are stated inside each SKILL.md. Install status per host is returned only with details:true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "details": {
+          "description": "Also return distributions: where each skill is installed and its status",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_skill_read",
+    "method": "skill.read",
+    "description": "Read one shared skill package: returns the full SKILL.md inline (including its environment requirements), the package path and the file list; open scripts and references with native file tools. On a node that does not host the library, file contents are returned inline. Version history and install status are returned only with details:true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "description": "Skill name or the ref returned by skill_list; provide either ref or name",
+          "type": "string"
+        },
+        "name": {
+          "description": "Skill package name; provide either name or ref",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional SemVer version to read; defaults to currentVersion",
+          "type": "string"
+        },
+        "details": {
+          "description": "Also return versions (history) and distributions (install status per host)",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_skill_update",
+    "method": "skill.update",
+    "description": "Create, replace or delete a shared skill package by name (lowercase slug); replacing keeps the ref stable. Provide exactly one payload: text (the SKILL.md body) or sourcePath (an absolute local package directory containing SKILL.md, or a SKILL.md file); or delete:true to remove the package. Follow the standard skill package structure. Scope tags default to all nodes and agents; write them only to exclude targets. Newly added scope tags are validated against known nodes and agents; a rejection lists the valid forms.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Unique skill name (lowercase slug)",
+          "type": "string"
+        },
+        "description": {
+          "description": "Short summary shown in listings; defaults to the SKILL.md frontmatter description, then the existing package",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional SemVer version (e.g. 1.0.0); defaults to the SKILL.md frontmatter version, and auto-increments patch when that is missing or equals the current version",
+          "type": "string"
+        },
+        "meshIds": {
+          "description": "Target node scope tags (agentMesh-meshId), e.g. [\"*\"] or [\"mac-primary\"]; omit = all nodes, write only to exclude; defaults to SKILL.md frontmatter, then the existing package",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agentIds": {
+          "description": "Target agentId scope tags (agentMesh-agentId), e.g. [\"*\"] or [\"mac/agent-a\",\"cloud/agent-b\"]; omit = all agents, write only to exclude; defaults to SKILL.md frontmatter, then the existing package",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text": {
+          "description": "Inline SKILL.md body",
+          "type": "string"
+        },
+        "sourcePath": {
+          "description": "Absolute local package directory or SKILL.md file",
+          "type": "string"
+        },
+        "delete": {
+          "description": "Remove the package",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_skill_rollback",
+    "method": "skill.rollback",
+    "description": "Roll back a shared skill package to a previously published SemVer version.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Skill name (lowercase slug)",
+          "type": "string"
+        },
+        "version": {
+          "description": "Target SemVer version to roll back to",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_mcp_list",
+    "method": "mcp.list",
+    "description": "List shared MCP definitions and the built-in Mesh bridge. Install status per host is returned only with details:true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "details": {
+          "description": "Also return distributions: where each MCP is installed and its status",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_mcp_read",
+    "method": "mcp.read",
+    "description": "Read an MCP definition and its cached tools by name or ref. Shared definitions support historical versions. Version history and install status are returned only with details:true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ref": {
+          "description": "MCP name or ref from the list; provide either ref or name",
+          "type": "string"
+        },
+        "name": {
+          "description": "MCP name; provide either name or ref",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional SemVer version",
+          "type": "string"
+        },
+        "details": {
+          "description": "Also return versions (history) and distributions (install status per host)",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_mcp_update",
+    "method": "mcp.update",
+    "description": "Create, replace or delete an MCP package. Supply text (mcp.json), sourcePath (absolute path to a package with mcp.json and optional .env) or delete:true. auth is none (default), env or oauth. env and oauth MCPs are relayed through the primary node, which keeps the credentials. Put secrets in .env and reference them as ${NAME}; an oauth MCP needs an operator login before use. Limit a third-party account to named agents with agentIds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "MCP name (lowercase slug)",
+          "type": "string"
+        },
+        "description": {
+          "description": "Short summary shown in listings",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional SemVer version",
+          "type": "string"
+        },
+        "meshIds": {
+          "description": "Target node scope tags",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agentIds": {
+          "description": "Target agent scope tags",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "text": {
+          "description": "Inline mcp.json",
+          "type": "string"
+        },
+        "sourcePath": {
+          "description": "Absolute package directory or mcp.json path",
+          "type": "string"
+        },
+        "delete": {
+          "description": "Remove the package",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_mcp_rollback",
+    "method": "mcp.rollback",
+    "description": "Roll back a shared MCP package to a published SemVer version.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "MCP name",
+          "type": "string"
+        },
+        "version": {
+          "description": "Target SemVer version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_settings_read",
+    "method": "settings.read",
+    "description": "Read the shared global Markdown instructions. Version history and install status for configured Agents are returned only with details:true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "description": "Optional historical SemVer version",
+          "type": "string"
+        },
+        "details": {
+          "description": "Also return versions (history) and installations (status per host)",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "agent_mesh_settings_update",
+    "method": "settings.update",
+    "description": "Publish global Markdown instructions to the shared library or remove them. Use text or delete:true. Managed sections are distributed only to configured targets.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "description": "Markdown body without frontmatter or Mesh marker lines",
+          "type": "string"
+        },
+        "version": {
+          "description": "Optional new SemVer version",
+          "type": "string"
+        },
+        "meshIds": {
+          "description": "Target node scope tags",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "agentIds": {
+          "description": "Target agent scope tags",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "delete": {
+          "description": "Delete the global settings and version history",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_settings_rollback",
+    "method": "settings.rollback",
+    "description": "Roll back global settings to a published SemVer version.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "description": "Target SemVer version",
+          "type": "string"
+        }
+      },
+      "required": [
+        "version"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_notify_user",
+    "method": "notify.send",
+    "description": "用当前宿主身份给用户发一条通知：发到通知群，同时存入用户的助理收件箱；来源自动写明，正文不用自报身份。被委派的任务直接在回复里交回结果，除非任务明确要求，不用它另行通知用户。重试时沿用同一 dedupeKey 和内容。返回的 channels 是各渠道的投递状态，unknown 时不要换键补发。",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "通知标题",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "通知正文",
+          "type": "string"
+        },
+        "urgency": {
+          "enum": [
+            "normal",
+            "urgent"
+          ],
+          "default": "normal",
+          "description": "urgent 会由助理马上在个人对话里告诉用户，只用于需要用户马上处理的事",
+          "type": "string"
+        },
+        "format": {
+          "enum": [
+            "plain",
+            "markdown"
+          ],
+          "default": "markdown",
+          "description": "正文怎么显示：markdown 按排版显示，plain 原样显示命令输出或日志",
+          "type": "string"
+        },
+        "dedupeKey": {
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9._:-]+$",
+          "description": "同一调用方的幂等键",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_shell_exec",
+    "method": "shell.exec",
+    "description": "Run one bounded command on a Mesh node, including this one, and return the captured result: stdout (truncated at maxOutputBytes, default 64 KiB), stderr (truncated at 64 KiB), exitCode, exitReason and durationMs. exitReason is exited, signaled, timeout, canceled, killed or disconnected; exitCode is null unless it is exited. A non-zero exit is reported in the result, not as an MCP error. disconnected means the connection dropped while the command was running: it is never re-sent, so check the target before retrying. Optional stdin is passed as base64 (<= 2 MiB). Timeout is bounded to 600s. Visible and callable only by sessions whose agent config sets shellExec:true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "description": "Target node or node/agent",
+          "type": "string"
+        },
+        "command": {
+          "description": "Command line to execute",
+          "type": "string"
+        },
+        "timeoutMs": {
+          "minimum": 1000,
+          "maximum": 600000,
+          "description": "Execution bound in ms; default 60000",
+          "type": "integer"
+        },
+        "cwd": {
+          "description": "Absolute working directory on the target node",
+          "type": "string"
+        },
+        "env": {
+          "description": "Optional environment variables; only the domain whitelist of harmless keys is accepted",
+          "type": "object",
+          "patternProperties": {
+            "^(.*)$": {
+              "type": "string"
+            }
+          }
+        },
+        "stdin": {
+          "description": "Optional standard input for the command, encoded as base64 (decoded size <= 2 MiB)",
+          "type": "string"
+        },
+        "maxOutputBytes": {
+          "minimum": 1024,
+          "maximum": 2097152,
+          "description": "Maximum retained stdout size in bytes (1024..2097152, default 65536); stderr is fixed at 64 KiB",
+          "type": "integer"
+        },
+        "timings": {
+          "description": "Include execution timings in the result: {keygenMs, certifyMs, masterMs, sshMs, totalMs, reused}, or {totalMs} on this node",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "to",
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "agent_mesh_shell_transfer",
+    "method": "shell.transfer",
+    "description": "Byte-for-byte copy of one file between this node and another Mesh node (push or pull), suited for binary and large files. Streamed over SSH by this node's daemon, atomically overwriting the target after byte count matches and cleaning up temporary files on failure. local is read or written by this node's daemon; if the host runs in a private /tmp (e.g. systemd PrivateTmp), use a path visible to the daemon. Returns a transfer summary (transferId, direction, node, localPath, remotePath, bytes, durationMs). Timeout defaults to 10 minutes, max 1 hour. Visible and callable only by sessions whose agent config sets shellExec:true.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "to": {
+          "description": "Target node or node/agent",
+          "type": "string"
+        },
+        "direction": {
+          "enum": [
+            "push",
+            "pull"
+          ],
+          "description": "push: local file on this node -> remote; pull: remote file -> local file on this node",
+          "type": "string"
+        },
+        "local": {
+          "description": "Absolute path on this node (read or written by this node's daemon)",
+          "type": "string"
+        },
+        "remote": {
+          "description": "Absolute path on the target node",
+          "type": "string"
+        },
+        "timeoutMs": {
+          "minimum": 1000,
+          "maximum": 3600000,
+          "description": "Transfer bound in ms; default 600000 (10m), max 3600000 (1h)",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "to",
+        "direction",
+        "local",
+        "remote"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

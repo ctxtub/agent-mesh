@@ -1,0 +1,30 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib",
+    "declarationDir": "lib/types",
+    "tsBuildInfoFile": "lib/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../core/kernel"
+    },
+    {
+      "path": "../../core/contracts"
+    },
+    {
+      "path": "../../core/infra"
+    },
+    {
+      "path": "../../core/host"
+    },
+    {
+      "path": "../tasks"
+    },
+    {
+      "path": "../delegation"
+    }
+  ]
+}

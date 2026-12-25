@@ -1,0 +1,16 @@
+{
+  "instanceId": "claudeAgent",
+  "driver": "claudeAgent",
+  "enabled": true,
+  "installed": true,
+  "auth": { "status": "authenticated" },
+  "checkedAt": "2026-12-21T00:00:00.000Z",
+  "usageLimits": {
+    "checkedAt": "2026-12-21T00:00:00.000Z",
+    "windows": [
+      { "id": "five_hour", "kind": "session", "label": "Session", "usedPercent": 30, "windowDurationMins": 300, "resetsAt": "2026-12-21T04:59:00.000Z" },
+      { "id": "seven_day", "kind": "weekly", "label": "Weekly", "usedPercent": 15, "windowDurationMins": 10080, "resetsAt": "2026-12-27T23:59:00.000Z" }
+    ],
+    "resetCredits": { "availableCount": 0 }
+  }
+}

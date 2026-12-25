@@ -1,0 +1,203 @@
+{
+  "provenance": "real: T3 Antigravity 1.5.18 ACP cache, 2026-11-28, model fields and login status only",
+  "instanceId": "antigravity",
+  "auth": {
+    "status": "authenticated"
+  },
+  "models": [
+    {
+      "slug": "gemini-4-neon",
+      "name": "Gemini 4 Neon",
+      "isDefault": true,
+      "aliases": [
+        "antigravity-default"
+      ],
+      "capabilities": {
+        "optionDescriptors": [
+          {
+            "id": "thought_level",
+            "type": "select",
+            "options": [
+              {
+                "id": "low"
+              },
+              {
+                "id": "medium"
+              },
+              {
+                "id": "high"
+              },
+              {
+                "id": "xhigh"
+              }
+            ],
+            "currentValue": "high"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gemini-4-carbon",
+      "name": "Gemini 4 Carbon",
+      "capabilities": {
+        "optionDescriptors": [
+          {
+            "id": "thought_level",
+            "type": "select",
+            "options": [
+              {
+                "id": "low"
+              },
+              {
+                "id": "medium"
+              },
+              {
+                "id": "high"
+              }
+            ],
+            "currentValue": "high"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gemini-4-argon",
+      "name": "Gemini 4 Argon",
+      "capabilities": {
+        "optionDescriptors": [
+          {
+            "id": "thought_level",
+            "type": "select",
+            "options": [
+              {
+                "id": "low"
+              },
+              {
+                "id": "medium"
+              },
+              {
+                "id": "high"
+              }
+            ],
+            "currentValue": "high"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "capabilities": {
+        "optionDescriptors": [
+          {
+            "id": "thought_level",
+            "type": "select",
+            "options": [
+              {
+                "id": "low"
+              },
+              {
+                "id": "medium"
+              },
+              {
+                "id": "high"
+              },
+              {
+                "id": "xhigh"
+              }
+            ],
+            "currentValue": "high"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gemini-pro-orchestrator-neon",
+      "name": "Orchestrator (Neon)"
+    },
+    {
+      "slug": "gemini-pro-orchestrator",
+      "name": "Orchestrator (Carbon)"
+    },
+    {
+      "slug": "gemini-pro-orchestrator-argon",
+      "name": "Orchestrator (Argon)"
+    },
+    {
+      "slug": "gemini-3.8-flash",
+      "name": "Gemini 3.8 Flash",
+      "capabilities": {
+        "optionDescriptors": [
+          {
+            "id": "thought_level",
+            "type": "select",
+            "options": [
+              {
+                "id": "low"
+              },
+              {
+                "id": "medium"
+              },
+              {
+                "id": "high"
+              }
+            ],
+            "currentValue": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "claude-opus-5-5",
+      "name": "Claude Opus 5.5",
+      "capabilities": {
+        "optionDescriptors": [
+          {
+            "id": "thought_level",
+            "type": "select",
+            "options": [
+              {
+                "id": "low"
+              },
+              {
+                "id": "medium"
+              },
+              {
+                "id": "high"
+              }
+            ],
+            "currentValue": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "claude-sonnet-5-5",
+      "name": "Claude Sonnet 5.5",
+      "capabilities": {
+        "optionDescriptors": [
+          {
+            "id": "thought_level",
+            "type": "select",
+            "options": [
+              {
+                "id": "low"
+              },
+              {
+                "id": "medium"
+              },
+              {
+                "id": "high"
+              }
+            ],
+            "currentValue": "medium"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "gpt-oss-120b-medium",
+      "name": "GPT-OSS 120B (Medium)"
+    }
+  ]
+}

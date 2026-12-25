@@ -1,0 +1,21 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "server",
+    "outDir": "lib",
+    "declarationDir": "lib/types",
+    "tsBuildInfoFile": "lib/.tsbuildinfo"
+  },
+  "include": ["server"],
+  "references": [
+    {
+      "path": "../../packages/core/infra"
+    },
+    {
+      "path": "../../packages/core/sdk"
+    },
+    {
+      "path": "../../packages/channel/voice-gemini"
+    }
+  ]
+}

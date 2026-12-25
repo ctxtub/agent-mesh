@@ -1,0 +1,38 @@
+{
+  "name": "agent-mesh",
+  "version": "7.8.0",
+  "private": true,
+  "description": "One device, one Mesh service, multiple runtime plugins",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "bin": {
+    "agent-mesh": "bin/agent-mesh.mjs"
+  },
+  "scripts": {
+    "build": "tsc -b && node scripts/prune-lib.mjs && node scripts/write-build-info.mjs",
+    "test": "node --test --test-concurrency=\"${MESH_TEST_CONCURRENCY:-$(node -p 'Math.max(1,require(\"node:os\").availableParallelism()-1)')}\" tests/*.test.mjs tests/plugins/*/*.test.mjs; test_status=$?; npm run clean:tmp; exit $test_status",
+    "clean:tmp": "node scripts/clean-tmp.mjs",
+    "test:quick": "node --test --test-concurrency=\"${MESH_TEST_CONCURRENCY:-$(node -p 'Math.max(1,require(\"node:os\").availableParallelism()-1)')}\" $(cat tests/quick.list); test_status=$?; npm run clean:tmp; exit $test_status",
+    "check": "node scripts/check.mjs",
+    "gen-tools": "node scripts/gen-tools.ts",
+    "demo": "node scripts/demo.mjs",
+    "lint": "biome check",
+    "web:build": "vite build apps/web",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.3",
+    "@types/node": "^22.20.5",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@agent-mesh/cli": "7.8.0"
+  },
+  "workspaces": [
+    "packages/*/*",
+    "apps/*"
+  ]
+}

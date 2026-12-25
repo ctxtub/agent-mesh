@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Agent Mesh 专用 sshd 实例（macOS launchd）。
+     目标路径 /Library/LaunchDaemons/ai.agent-mesh.sshd.plist；由 install.sh 安装。
+     launchctl bootstrap system/ /Library/LaunchDaemons/ai.agent-mesh.sshd.plist 加载；
+     launchctl bootout system/ai.agent-mesh.sshd 卸载（会终止本实例及其会话进程）。 -->
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>ai.agent-mesh.sshd</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/sbin/sshd</string>
+		<string>-D</string>
+		<string>-f</string>
+		<string>/etc/ssh/sshd_mesh_config</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/var/log/agent-mesh-sshd.log</string>
+</dict>
+</plist>

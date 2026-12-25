@@ -1,0 +1,16 @@
+# Manual Linux deployment template for the read-only web console. Replace every placeholder; not installed by this project.
+[Unit]
+Description=Agent Mesh Web Console
+After=network-online.target agent-mesh.service
+
+[Service]
+Type=simple
+User=REPLACE_WITH_SERVICE_USER
+WorkingDirectory=/ABS/REPO
+# Secrets live in /ABS/PRIVATE/mesh.env (next to mesh.json, mode 0600); the daemon loads it itself.
+ExecStart=/ABS/NODE /ABS/REPO/bin/agent-mesh.mjs web --config /ABS/PRIVATE/mesh.json --port 9910
+Restart=on-failure
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

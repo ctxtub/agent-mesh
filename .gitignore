@@ -1,0 +1,10 @@
+node_modules
+.local/
+.zcode/
+/packages/*/*/lib/
+/apps/*/lib/
+*.tsbuildinfo
+*.sqlite*
+*.log
+.DS_Store
+.env

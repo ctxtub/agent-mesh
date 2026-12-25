@@ -1,0 +1,14 @@
+{
+  "name": "@agent-mesh/kernel",
+  "description": "错误、加密摘要、脱敏、文件名、模型标识和 A2A 基本类型",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./*": {
+      "types": "./lib/types/*.d.ts",
+      "default": "./lib/*.js"
+    }
+  }
+}

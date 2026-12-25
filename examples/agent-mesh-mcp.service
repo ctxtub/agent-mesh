@@ -1,0 +1,21 @@
+# Systemd template for one public MCP entry: agent-mesh mcp-public NAME. Install one unit per entry in mcp.public.
+# It listens with plain HTTP on a loopback port; Cloudflare Tunnel forwards the public domain to it and
+# Cloudflare Access sits in front. Every request is checked against the Access JWT (mcp.public.<NAME>.access).
+# Replace every placeholder before installing this unit.
+[Unit]
+Description=Agent Mesh MCP public entry (NAME)
+After=network-online.target agent-mesh.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Reads the host identity in mcp.public.<NAME>.hostFile and writes the audit log (root-only on this host).
+User=root
+WorkingDirectory=/ABS/REPO
+ExecStart=/ABS/NODE /ABS/REPO/bin/agent-mesh.mjs mcp-public NAME --config /ABS/PRIVATE/mesh.json
+Restart=always
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

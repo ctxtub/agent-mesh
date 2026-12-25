@@ -1,0 +1,12 @@
+tests/architecture.test.mjs
+tests/contract-snapshot.test.mjs
+tests/core.test.mjs
+tests/caller.test.mjs
+tests/dispatch-scheduler.test.mjs
+tests/real-replay.test.mjs
+tests/plugins/t3/restart-continuation.test.mjs
+tests/plugins/caller/antigravity.test.mjs
+tests/shell-sshd.test.mjs
+tests/mcp-library.test.mjs
+tests/skill-distribution.test.mjs
+tests/web-agents.test.mjs

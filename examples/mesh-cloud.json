@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "mesh.config/2",
+  "nodeId": "cloud-primary",
+  "alias": "cloud",
+  "stateDir": "/ABS/PRIVATE/agent-mesh-state",
+  "listen": {
+    "host": "127.0.0.1",
+    "port": 9900
+  },
+  "defaultAgent": "dsh",
+  "agents": {
+    "claude": {
+      "plugin": "t3",
+      "host": "claude-code",
+      "connector": "claude-native",
+      "t3InstanceId": "claudeAgent",
+      "t3ProjectId": "PROJECT_ID",
+      "runtimeMode": "approval-required",
+      "mcpCommand": "/ABS/BIN/claude"
+    },
+    "antigravity": {
+      "plugin": "t3",
+      "host": "antigravity",
+      "connector": "antigravity-native",
+      "t3InstanceId": "antigravity",
+      "t3ProjectId": "PROJECT_ID",
+      "runtimeMode": "approval-required"
+    },
+    "dsh": {
+      "plugin": "t3",
+      "host": "dsh",
+      "connector": "dsh-acp",
+      "t3InstanceId": "acpLocal_dsh",
+      "t3ProjectId": "PROJECT_ID",
+      "runtimeMode": "approval-required"
+    }
+  },
+  "peers": {
+    "mac-primary": {
+      "alias": "mac",
+      "baseUrl": "https://mesh-mac.example.invalid",
+      "secretEnv": "MESH_TO_MAC",
+      "timeoutMs": 300000,
+      "inboundSecretEnv": "MESH_FROM_MAC"
+    }
+  },
+  "topology": {
+    "primary": "cloud"
+  },
+  "automation": {
+    "enabled": false,
+    "notify": {},
+    "feishu": {
+      "appId": "cli_example",
+      "appSecret": "envfile:/ABS/PRIVATE/agent-mesh-state/credentials/channels.env#FEISHU_APP_SECRET",
+      "chatId": "oc_group_example"
+    },
+    "assistant": {
+      "enabled": false,
+      "transcription": {
+        "baseUrl": "https://speech.example.com/v1",
+        "apiKey": "envfile:/ABS/PRIVATE/agent-mesh-state/credentials/channels.env#TRANSCRIPTION_API_KEY"
+      },
+      "channels": {
+        "feishu": {
+          "enabled": false,
+          "appId": "cli_example",
+          "appSecret": "envfile:/ABS/PRIVATE/agent-mesh-state/credentials/channels.env#FEISHU_APP_SECRET",
+          "ownerOpenIds": ["ou_example"],
+          "ownerChatId": "oc_owner_example"
+        },
+        "wechat": {
+          "enabled": false,
+          "baseUrl": "https://ilinkai.weixin.qq.com",
+          "accountId": "ACCOUNT_ID",
+          "ownerUserId": "OWNER_USER_ID",
+          "token": "envfile:/ABS/PRIVATE/agent-mesh-state/credentials/channels.env#WEIXIN_TOKEN"
+        }
+      }
+    }
+  },
+  "settings": {
+    "targets": [
+      "dsh",
+      "antigravity",
+      "claude"
+    ]
+  },
+  "pushTargets": [],
+  "skills": {
+    "targets": {
+      "antigravity": "/ABS/T3/INSTANCE/config/skills",
+      "claude": "/ABS/HOME/.claude/skills"
+    }
+  },
+  "mcp": {
+    "targets": [
+      "antigravity",
+      "claude"
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+# Agent Mesh 专用 sshd 实例（Linux systemd）。
+# 目标路径 /etc/systemd/system/sshd-mesh.service；由 install.sh 安装。
+# KillMode=process：stop/restart 只终止监听进程，已在跑的 sshd 会话子进程
+# 不受影响（与发行版默认 ssh.service 同口径）。
+[Unit]
+Description=Agent Mesh dedicated sshd (cert-only mesh channel)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/sbin/sshd -D -e -f /etc/ssh/sshd_mesh_config
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+RestartSec=2s
+
+[Install]
+WantedBy=multi-user.target

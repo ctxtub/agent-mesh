@@ -1,0 +1,93 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.3/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": [
+      "packages/*/*/src/**",
+      "packages/**/*.json",
+      "apps/*/src/**",
+      "apps/web/server/**",
+      "apps/**/*.json",
+      "scripts/**",
+      "tests/**/*.mjs",
+      "bin/**",
+      "*.json",
+      "!**/*.css",
+      "!**/*.svg",
+      "!**/dist",
+      "!**/node_modules",
+      "!tests/fixtures/**/*.json",
+      "!package-lock.json",
+      "!tools.json"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 160
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "style": {
+        "noNonNullAssertion": "off"
+      },
+      "suspicious": {
+        "noExplicitAny": "off",
+        "noControlCharactersInRegex": "off",
+        "noAssignInExpressions": "off",
+        "noTemplateCurlyInString": "off",
+        "noCatchAssign": "off",
+        "noImplicitAnyLet": "off"
+      },
+      "complexity": {
+        "useOptionalChain": "off"
+      },
+      "correctness": {
+        "noUnsafeFinally": "off",
+        "noUndeclaredVariables": "error"
+      }
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["apps/web/src/components/ui/**"],
+      "formatter": {
+        "enabled": false
+      },
+      "assist": {
+        "enabled": false
+      }
+    },
+    {
+      "includes": ["tests/**", "scripts/**"],
+      "linter": {
+        "rules": {
+          "preset": "none",
+          "correctness": {
+            "noUndeclaredVariables": "error",
+            "noUnusedImports": "error",
+            "noUnusedVariables": "error"
+          },
+          "suspicious": {
+            "noDuplicateObjectKeys": "error"
+          }
+        }
+      }
+    }
+  ],
+  "javascript": {
+    "globals": ["__MESH_PRECACHE_MANIFEST__", "__MESH_PRODUCT_VERSION__"],
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded",
+      "trailingCommas": "all"
+    }
+  }
+}

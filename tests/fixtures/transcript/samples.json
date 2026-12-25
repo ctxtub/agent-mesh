@@ -1,0 +1,63 @@
+{
+  "comment": "各宿主原生过程事件样本（2026-10-28 直接探针裁剪自 .local/transcript-probe/ 原始帧；敏感字段已脱敏）。",
+  "dsh": {
+    "toolCall": {
+      "type": "tool_call",
+      "callId": "call_1",
+      "tool": "bash",
+      "input": {
+        "command": "uname -m"
+      }
+    },
+    "toolResult": {
+      "type": "tool_result",
+      "callId": "call_1",
+      "status": "completed",
+      "result": "arm64\n"
+    },
+    "sessionEventToolCall": {
+      "type": "tool/call",
+      "seq": 3,
+      "data": {
+        "callId": "call_1",
+        "name": "bash",
+        "arguments": "{\"command\":\"uname -m\"}"
+      }
+    },
+    "sessionEventToolResult": {
+      "type": "tool/result",
+      "seq": 4,
+      "surfaceOp": "append",
+      "data": {
+        "message": {
+          "toolCallId": "call_1",
+          "isError": false,
+          "content": [
+            {
+              "type": "text",
+              "text": "arm64\n"
+            }
+          ]
+        }
+      }
+    },
+    "sessionEventAssistant": {
+      "type": "assistant/message",
+      "seq": 6,
+      "data": {
+        "message": {
+          "content": [
+            {
+              "type": "reasoning",
+              "text": "检查输出格式"
+            },
+            {
+              "type": "text",
+              "text": "`uname -m` 的输出为 arm64"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

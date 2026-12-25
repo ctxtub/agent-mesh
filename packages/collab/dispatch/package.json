@@ -1,0 +1,32 @@
+{
+  "name": "@agent-mesh/dispatch",
+  "description": "智能调度：选模型、失败判定和策略",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1"
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@agent-mesh/store": "7.8.0",
+    "@agent-mesh/infra": "7.8.0",
+    "@agent-mesh/host": "7.8.0",
+    "@agent-mesh/tasks": "7.8.0",
+    "@agent-mesh/delegation": "7.8.0",
+    "@agent-mesh/models": "7.8.0",
+    "@sinclair/typebox": "0.34.52"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1"
+  }
+}

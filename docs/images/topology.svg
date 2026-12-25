@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1256" width="1600" height="1256" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>Agent Mesh 拓扑图</title>
+<rect x="0" y="0" width="1600" height="1256" rx="28" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="60" y="82" font-size="46" fill="#1b2333" font-weight="700" text-anchor="start">Agent Mesh 拓扑</text>
+<text x="60" y="124" font-size="24" fill="#5b6579" font-weight="400" text-anchor="start">一台设备就能用；多台设备两两直连，随时可以再加</text>
+<path d="M1350 62L1333.0 70.5L1333.0 53.5z" fill="#c06a12"/>
+<path d="M1290 62L1333.0 62.0" stroke="#c06a12" stroke-width="4"/>
+<text x="1366" y="70" font-size="22" fill="#1b2333" font-weight="400" text-anchor="start">对外 MCP</text>
+<path d="M1350 102L1333.0 110.5L1333.0 93.5z" fill="#2f5fd0"/>
+<path d="M1290 102L1333.0 102.0" stroke="#2f5fd0" stroke-width="4"/>
+<text x="1366" y="110" font-size="22" fill="#1b2333" font-weight="400" text-anchor="start">本机 MCP</text>
+<path d="M1350 142L1330.0 152.0L1330.0 132.0z" fill="#1b2333"/>
+<path d="M1284 142L1304.0 132.0L1304.0 152.0z" fill="#1b2333"/>
+<path d="M1330.0 142.0L1304.0 142.0" stroke="#1b2333" stroke-width="6"/>
+<text x="1366" y="150" font-size="22" fill="#1b2333" font-weight="400" text-anchor="start">节点互连</text>
+<rect x="440" y="166" width="720" height="108" rx="18" fill="#fff7ea" stroke="#d98a2b" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="472" y="232" font-size="30" fill="#1b2333" font-weight="700" text-anchor="start">任意支持 MCP 的外部 Agent</text>
+<rect x="1008" y="204" width="128" height="34" rx="17" fill="#fde3bd" stroke="none" stroke-width="2"/>
+<text x="1072.0" y="228" font-size="20" fill="#8f4c05" font-weight="700" text-anchor="middle">可选</text>
+<rect x="240" y="372" width="1120" height="412" rx="26" fill="#eef3fe" stroke="#2f5fd0" stroke-width="3"/>
+<path transform="translate(278 402)" d="M8 26h22a8 8 0 0 0 1-16a11 11 0 0 0-21-2a9 9 0 0 0-2 18z" fill="none" stroke="#1b2333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="330" y="428" font-size="28" fill="#1b2333" font-weight="700" text-anchor="start">server</text>
+<rect x="430" y="402" width="92" height="34" rx="17" fill="#2f5fd0" stroke="none" stroke-width="2"/>
+<text x="476.0" y="426" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">主节点</text>
+<path d="M800 344L791.5 327.0L808.5 327.0z" fill="#c06a12"/>
+<path d="M800 276L800.0 327.0" stroke="#c06a12" stroke-width="4"/>
+<text x="820" y="318" font-size="22" fill="#c06a12" font-weight="700" text-anchor="start">派任务、取结果</text>
+<rect x="590" y="348" width="420" height="50" rx="25" fill="#c06a12" stroke="none" stroke-width="2"/>
+<text x="800" y="381" font-size="24" fill="#fff" font-weight="700" text-anchor="middle">对外 MCP 入口，只开在主节点</text>
+<path d="M690 456L681.5 439.0L698.5 439.0z" fill="#c06a12"/>
+<path d="M690 400L690.0 439.0" stroke="#c06a12" stroke-width="4"/>
+<rect x="280" y="460" width="540" height="104" rx="18" fill="#fff" stroke="#9db5ee" stroke-width="2"/>
+<text x="308" y="504" font-size="26" fill="#1b2333" font-weight="700" text-anchor="start">Mesh 守护进程</text>
+<text x="308" y="542" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">任务、智能调度、助理都在这里跑</text>
+<rect x="860" y="460" width="460" height="104" rx="18" fill="#e9f6f1" stroke="#8fcdb4" stroke-width="2"/>
+<text x="888" y="504" font-size="26" fill="#1b2333" font-weight="700" text-anchor="start">技能库、MCP 库、全局设定</text>
+<text x="888" y="542" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">在这里改一处，同步到各节点</text>
+<path d="M330 566L338.5 583.0L321.5 583.0z" fill="#2f5fd0"/>
+<path d="M330 666L330.0 583.0" stroke="#2f5fd0" stroke-width="4"/>
+<text x="348" y="624.0" font-size="22" fill="#2f5fd0" font-weight="700" text-anchor="start">本机 MCP，派活用</text>
+<path d="M600 666L591.5 649.0L608.5 649.0z" fill="#8a93a6"/>
+<path d="M600 566L600.0 649.0" stroke="#8a93a6" stroke-width="4"/>
+<text x="618" y="624.0" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">经 T3 Code 接活</text>
+<rect x="280" y="670" width="1040" height="84" rx="14" fill="#ffffff" stroke="#c9d6f5" stroke-width="2"/>
+<rect x="296.0" y="686" width="240.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="416.0" y="720" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Claude Code</text>
+<rect x="552.0" y="686" width="240.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="672.0" y="720" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Antigravity</text>
+<rect x="808.0" y="686" width="240.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="928.0" y="720" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Codex</text>
+<rect x="1064.0" y="686" width="240.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="1184.0" y="720" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">DeepSeek Harness</text>
+<path d="M500 888L490.0 868.0L510.0 868.0z" fill="#1b2333"/>
+<path d="M500 790L510.0 810.0L490.0 810.0z" fill="#1b2333"/>
+<path d="M500.0 868.0L500.0 810.0" stroke="#1b2333" stroke-width="6"/>
+<path d="M1100 888L1090.0 868.0L1110.0 868.0z" fill="#1b2333"/>
+<path d="M1100 790L1110.0 810.0L1090.0 810.0z" fill="#1b2333"/>
+<path d="M1100.0 868.0L1100.0 810.0" stroke="#1b2333" stroke-width="6"/>
+<path d="M862 1012L842.0 1022.0L842.0 1002.0z" fill="#1b2333"/>
+<path d="M738 1012L758.0 1002.0L758.0 1022.0z" fill="#1b2333"/>
+<path d="M842.0 1012.0L758.0 1012.0" stroke="#1b2333" stroke-width="6"/>
+<text x="800" y="848" font-size="22" fill="#1b2333" font-weight="700" text-anchor="middle">节点两两直连，走 A2A 协议子集（HTTPS）</text>
+<rect x="60" y="894" width="670" height="322" rx="26" fill="#eef3fe" stroke="#9db5ee" stroke-width="2.5"/>
+<path transform="translate(98 920)" d="M3 4h32v20H3zM19 24v6M11 30h16" fill="none" stroke="#1b2333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="150" y="946" font-size="28" fill="#1b2333" font-weight="700" text-anchor="start">desktop</text>
+<rect x="100" y="970" width="590" height="68" rx="18" fill="#fff" stroke="#9db5ee" stroke-width="2"/>
+<text x="128" y="1013" font-size="26" fill="#1b2333" font-weight="700" text-anchor="start">Mesh 守护进程</text>
+<text x="662" y="1012" font-size="22" fill="#5b6579" font-weight="400" text-anchor="end">不对外开放</text>
+<path d="M150 1040L158.5 1057.0L141.5 1057.0z" fill="#2f5fd0"/>
+<path d="M150 1108L150.0 1057.0" stroke="#2f5fd0" stroke-width="4"/>
+<text x="168" y="1082.0" font-size="22" fill="#2f5fd0" font-weight="700" text-anchor="start">本机 MCP，派活用</text>
+<path d="M420 1108L411.5 1091.0L428.5 1091.0z" fill="#8a93a6"/>
+<path d="M420 1040L420.0 1091.0" stroke="#8a93a6" stroke-width="4"/>
+<text x="438" y="1082.0" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">经 T3 Code 接活</text>
+<rect x="100" y="1112" width="590" height="84" rx="14" fill="#ffffff" stroke="#c9d6f5" stroke-width="2"/>
+<rect x="116.0" y="1128" width="271.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="251.5" y="1162" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">DeepSeek Harness</text>
+<rect x="403.0" y="1128" width="271.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="538.5" y="1162" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">其他 ACP Agent</text>
+<rect x="870" y="894" width="670" height="322" rx="26" fill="#eef3fe" stroke="#9db5ee" stroke-width="2.5"/>
+<path transform="translate(908 920)" d="M7 5h24v17H7zM2 28h34" fill="none" stroke="#1b2333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="960" y="946" font-size="28" fill="#1b2333" font-weight="700" text-anchor="start">laptop</text>
+<rect x="910" y="970" width="590" height="68" rx="18" fill="#fff" stroke="#9db5ee" stroke-width="2"/>
+<text x="938" y="1013" font-size="26" fill="#1b2333" font-weight="700" text-anchor="start">Mesh 守护进程</text>
+<text x="1472" y="1012" font-size="22" fill="#5b6579" font-weight="400" text-anchor="end">不对外开放</text>
+<path d="M960 1040L968.5 1057.0L951.5 1057.0z" fill="#2f5fd0"/>
+<path d="M960 1108L960.0 1057.0" stroke="#2f5fd0" stroke-width="4"/>
+<text x="978" y="1082.0" font-size="22" fill="#2f5fd0" font-weight="700" text-anchor="start">本机 MCP，派活用</text>
+<path d="M1230 1108L1221.5 1091.0L1238.5 1091.0z" fill="#8a93a6"/>
+<path d="M1230 1040L1230.0 1091.0" stroke="#8a93a6" stroke-width="4"/>
+<text x="1248" y="1082.0" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">经 T3 Code 接活</text>
+<rect x="910" y="1112" width="590" height="84" rx="14" fill="#ffffff" stroke="#c9d6f5" stroke-width="2"/>
+<rect x="926.0" y="1128" width="271.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="1061.5" y="1162" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Claude Code</text>
+<rect x="1213.0" y="1128" width="271.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="1348.5" y="1162" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Codex</text>
+</svg>

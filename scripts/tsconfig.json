@@ -1,0 +1,18 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "composite": true,
+    "noEmit": true,
+    "rootDir": ".",
+    "erasableSyntaxOnly": true
+  },
+  "include": ["**/*.ts"],
+  "references": [
+    {
+      "path": "../packages/core/contracts"
+    },
+    {
+      "path": "../packages/core/store"
+    }
+  ]
+}

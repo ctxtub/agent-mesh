@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2023",
+    "strict": true,
+    "types": ["node"],
+    "verbatimModuleSyntax": true,
+    "noEmitOnError": true,
+    "sourceMap": true,
+    "declaration": true,
+    "skipLibCheck": true,
+    "composite": true,
+    "rewriteRelativeImportExtensions": true
+  }
+}

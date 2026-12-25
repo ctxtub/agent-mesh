@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1230" width="1600" height="1230" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title>Agent Mesh 架构图</title><defs>
+<marker id="m2f5fd0" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f5fd0"/></marker>
+<marker id="m1d8a5b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d8a5b"/></marker>
+</defs>
+<rect x="0" y="0" width="1600" height="1230" rx="28" fill="#ffffff" stroke="none" stroke-width="2"/>
+<text x="60" y="82" font-size="46" fill="#1b2333" font-weight="700" text-anchor="start">Agent Mesh 架构</text>
+<text x="60" y="124" font-size="24" fill="#5b6579" font-weight="400" text-anchor="start">把几台设备上的 AI Agent 连成一张网：交代一次，自动派活，结果送回来</text>
+<path d="M1270 72L1330 72" stroke="#2f5fd0" stroke-width="4" fill="none" marker-end="url(#m2f5fd0)"/>
+<text x="1344" y="80" font-size="22" fill="#1b2333" font-weight="400" text-anchor="start">派活</text>
+<path d="M1420 72L1480 72" stroke="#1d8a5b" stroke-width="4" fill="none" marker-end="url(#m1d8a5b)" stroke-dasharray="9 7"/>
+<text x="1494" y="80" font-size="22" fill="#1b2333" font-weight="400" text-anchor="start">结果</text>
+<rect x="100" y="160" width="520" height="136" rx="18" fill="#f4f5f8" stroke="#8a93a6" stroke-width="2"/>
+<g fill="none" stroke="#1b2333" stroke-width="4" stroke-linecap="round"><circle cx="156" cy="210" r="15"/><path d="M128 252c4-34 52-34 56 0"/></g>
+<text x="210" y="220" font-size="30" fill="#1b2333" font-weight="700" text-anchor="start">用户</text>
+<text x="210" y="260" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">在网页或飞书里找同一个助理</text>
+<rect x="780" y="160" width="720" height="136" rx="18" fill="#fff7ea" stroke="#d98a2b" stroke-width="3" stroke-dasharray="12 8"/>
+<text x="812" y="220" font-size="30" fill="#1b2333" font-weight="700" text-anchor="start">任意支持 MCP 的外部 Agent</text>
+<rect x="1348" y="192" width="128" height="34" rx="17" fill="#fde3bd" stroke="none" stroke-width="2"/>
+<text x="1412.0" y="216" font-size="20" fill="#8f4c05" font-weight="700" text-anchor="middle">外部 Agent</text>
+<text x="812" y="260" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">可选，从公网接进来，只派任务、不接任务</text>
+<rect x="60" y="364" width="1480" height="826" rx="28" fill="#eef3fe" stroke="#9db5ee" stroke-width="2.5"/>
+<path d="M330 298L330 434" stroke="#2f5fd0" stroke-width="4" fill="none" marker-end="url(#m2f5fd0)"/>
+<path d="M374 434L374 298" stroke="#1d8a5b" stroke-width="4" fill="none" marker-end="url(#m1d8a5b)" stroke-dasharray="9 7"/>
+<text x="314" y="338" font-size="22" fill="#2f5fd0" font-weight="700" text-anchor="end">交代事情</text>
+<circle cx="202" cy="330" r="15" fill="#2f5fd0"/>
+<text x="202" y="337" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="406" cy="330" r="15" fill="#1d8a5b"/>
+<text x="406" y="337" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="430" y="338" font-size="22" fill="#1d8a5b" font-weight="700" text-anchor="start">回复</text>
+<path d="M1110 298L1110 434" stroke="#2f5fd0" stroke-width="4" fill="none" marker-end="url(#m2f5fd0)"/>
+<path d="M1154 434L1154 298" stroke="#1d8a5b" stroke-width="4" fill="none" marker-end="url(#m1d8a5b)" stroke-dasharray="9 7"/>
+<text x="1094" y="338" font-size="22" fill="#2f5fd0" font-weight="700" text-anchor="end">派任务，走 MCP</text>
+<circle cx="900.6" cy="330" r="15" fill="#2f5fd0"/>
+<text x="900.6" y="337" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">1</text>
+<circle cx="1186" cy="330" r="15" fill="#1d8a5b"/>
+<text x="1186" y="337" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="1210" y="338" font-size="22" fill="#1d8a5b" font-weight="700" text-anchor="start">取回结果</text>
+<text x="100" y="412" font-size="26" fill="#2f5fd0" font-weight="700" text-anchor="start">Agent Mesh</text>
+<rect x="100" y="436" width="520" height="170" rx="18" fill="#fff" stroke="#2f5fd0" stroke-width="3"/>
+<text x="132" y="492" font-size="30" fill="#1b2333" font-weight="700" text-anchor="start">助理</text>
+<rect x="460" y="464" width="128" height="34" rx="17" fill="#dbe6fd" stroke="none" stroke-width="2"/>
+<text x="524.0" y="488" font-size="20" fill="#2450b3" font-weight="700" text-anchor="middle">内部 Agent</text>
+<text x="132" y="536" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">听懂需求、派活、跟进、把结果讲清楚</text>
+<text x="132" y="572" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">自己不动手，要拍板时来问用户</text>
+<rect x="780" y="436" width="720" height="170" rx="18" fill="#fff" stroke="#9db5ee" stroke-width="2"/>
+<text x="812" y="492" font-size="30" fill="#1b2333" font-weight="700" text-anchor="start">任务与智能调度</text>
+<text x="812" y="536" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">按策略、额度和在线状态，自动选设备、Agent 和模型</text>
+<text x="812" y="572" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">进展、提问和结果都在这里跟踪</text>
+<path d="M622 500L776 500" stroke="#2f5fd0" stroke-width="4" fill="none" marker-end="url(#m2f5fd0)"/>
+<circle cx="674" cy="474" r="15" fill="#2f5fd0"/>
+<text x="674" y="481" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">2</text>
+<text x="696" y="482" font-size="22" fill="#2f5fd0" font-weight="700" text-anchor="start">派活</text>
+<path d="M778 546L624 546" stroke="#1d8a5b" stroke-width="4" fill="none" marker-end="url(#m1d8a5b)" stroke-dasharray="9 7"/>
+<circle cx="674" cy="576" r="15" fill="#1d8a5b"/>
+<text x="674" y="583" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="696" y="584" font-size="22" fill="#1d8a5b" font-weight="700" text-anchor="start">结果</text>
+<path d="M1110 608L1110 704" stroke="#2f5fd0" stroke-width="4" fill="none" marker-end="url(#m2f5fd0)"/>
+<path d="M1154 704L1154 608" stroke="#1d8a5b" stroke-width="4" fill="none" marker-end="url(#m1d8a5b)" stroke-dasharray="9 7"/>
+<text x="1094" y="664" font-size="22" fill="#2f5fd0" font-weight="700" text-anchor="end">分派，跨设备走 A2A 协议子集（HTTPS）</text>
+<circle cx="658" cy="656" r="15" fill="#2f5fd0"/>
+<text x="658" y="663" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">3</text>
+<circle cx="1186" cy="656" r="15" fill="#1d8a5b"/>
+<text x="1186" y="663" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">5</text>
+<text x="1210" y="664" font-size="22" fill="#1d8a5b" font-weight="700" text-anchor="start">交回结果</text>
+<rect x="100" y="708" width="1400" height="282" rx="18" fill="#ffffff" stroke="#9db5ee" stroke-width="2"/>
+<circle cx="142" cy="746" r="15" fill="#2f5fd0"/>
+<text x="142" y="753" font-size="20" fill="#fff" font-weight="700" text-anchor="middle">4</text>
+<text x="168" y="756" font-size="28" fill="#1b2333" font-weight="700" text-anchor="start">执行 Agent</text>
+<rect x="334" y="729" width="128" height="34" rx="17" fill="#dbe6fd" stroke="none" stroke-width="2"/>
+<text x="398.0" y="753" font-size="20" fill="#2450b3" font-weight="700" text-anchor="middle">内部 Agent</text>
+<text x="1472" y="754" font-size="21" fill="#5b6579" font-weight="400" text-anchor="end">每台设备是一个节点，经 T3 Code 接入各家 Agent，设备数量不限</text>
+<rect x="124" y="776" width="556" height="192" rx="16" fill="#f7f9fe" stroke="#c9d6f5" stroke-width="2"/>
+<path transform="translate(144 790)" d="M8 26h22a8 8 0 0 0 1-16a11 11 0 0 0-21-2a9 9 0 0 0-2 18z" fill="none" stroke="#1b2333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="194" y="816" font-size="24" fill="#1b2333" font-weight="700" text-anchor="start">server（主节点）</text>
+<rect x="144.0" y="838" width="250.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="269.0" y="872" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Claude Code</text>
+<rect x="410.0" y="838" width="250.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="535.0" y="872" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Antigravity</text>
+<rect x="144.0" y="900" width="250.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="269.0" y="934" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Codex</text>
+<rect x="410.0" y="900" width="250.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="535.0" y="934" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">DeepSeek Harness</text>
+<rect x="712" y="776" width="364" height="192" rx="16" fill="#f7f9fe" stroke="#c9d6f5" stroke-width="2"/>
+<path transform="translate(732 790)" d="M3 4h32v20H3zM19 24v6M11 30h16" fill="none" stroke="#1b2333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="782" y="816" font-size="24" fill="#1b2333" font-weight="700" text-anchor="start">desktop</text>
+<rect x="732" y="838" width="324.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="894.0" y="872" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">DeepSeek Harness</text>
+<rect x="732" y="900" width="324.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="894.0" y="934" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">其他 ACP Agent</text>
+<rect x="1112" y="776" width="364" height="192" rx="16" fill="#f7f9fe" stroke="#c9d6f5" stroke-width="2"/>
+<path transform="translate(1132 790)" d="M7 5h24v17H7zM2 28h34" fill="none" stroke="#1b2333" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1182" y="816" font-size="24" fill="#1b2333" font-weight="700" text-anchor="start">laptop</text>
+<rect x="1132" y="838" width="324.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="1294.0" y="872" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Claude Code</text>
+<rect x="1132" y="900" width="324.0" height="52" rx="12" fill="#e6edfd" stroke="none" stroke-width="2"/>
+<text x="1294.0" y="934" font-size="22" fill="#1f3f8f" font-weight="700" text-anchor="middle">Codex</text>
+<path d="M445 992V1028" stroke="#8a93a6" stroke-width="3"/>
+<path d="M1155 992V1028" stroke="#8a93a6" stroke-width="3"/>
+<rect x="100" y="1030" width="690" height="124" rx="18" fill="#f6fbf9" stroke="#8fcdb4" stroke-width="2.5" stroke-dasharray="10 7"/>
+<text x="132" y="1082" font-size="28" fill="#1b2333" font-weight="700" text-anchor="start">共享记忆（可选）</text>
+<text x="132" y="1122" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">自己部署 Hindsight 后，各 Agent 共用同一份记忆</text>
+<rect x="810" y="1030" width="690" height="124" rx="18" fill="#e9f6f1" stroke="#8fcdb4" stroke-width="2"/>
+<text x="842" y="1082" font-size="28" fill="#1b2333" font-weight="700" text-anchor="start">技能库、MCP 库、全局设定</text>
+<text x="842" y="1122" font-size="22" fill="#5b6579" font-weight="400" text-anchor="start">改一处，自动同步到各台设备</text>
+</svg>

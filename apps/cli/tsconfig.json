@@ -1,0 +1,51 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib",
+    "declarationDir": "lib/types",
+    "tsBuildInfoFile": "lib/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../packages/core/kernel"
+    },
+    {
+      "path": "../../packages/core/contracts"
+    },
+    {
+      "path": "../../packages/core/store"
+    },
+    {
+      "path": "../../packages/core/infra"
+    },
+    {
+      "path": "../../packages/core/host"
+    },
+    {
+      "path": "../../packages/collab/tasks"
+    },
+    {
+      "path": "../../packages/collab/library"
+    },
+    {
+      "path": "../../packages/device/shell"
+    },
+    {
+      "path": "../../packages/transport/transport-http"
+    },
+    {
+      "path": "../../packages/transport/transport-ipc"
+    },
+    {
+      "path": "../../packages/transport/transport-mcp"
+    },
+    {
+      "path": "../../packages/bundle/base"
+    },
+    {
+      "path": "../web"
+    }
+  ]
+}

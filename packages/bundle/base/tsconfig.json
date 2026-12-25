@@ -1,0 +1,78 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "lib",
+    "declarationDir": "lib/types",
+    "tsBuildInfoFile": "lib/.tsbuildinfo"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../../core/kernel"
+    },
+    {
+      "path": "../../core/contracts"
+    },
+    {
+      "path": "../../core/host"
+    },
+    {
+      "path": "../../collab/tasks"
+    },
+    {
+      "path": "../../collab/delegation"
+    },
+    {
+      "path": "../../collab/models"
+    },
+    {
+      "path": "../../collab/dispatch"
+    },
+    {
+      "path": "../../collab/notify"
+    },
+    {
+      "path": "../../collab/library"
+    },
+    {
+      "path": "../../device/shell"
+    },
+    {
+      "path": "../../assistant/automation"
+    },
+    {
+      "path": "../../assistant/brain"
+    },
+    {
+      "path": "../../assistant/assistant"
+    },
+    {
+      "path": "../../adapter/adapter-kit"
+    },
+    {
+      "path": "../../adapter/adapter-t3"
+    },
+    {
+      "path": "../../adapter/adapter-caller"
+    },
+    {
+      "path": "../../channel/channel-feishu"
+    },
+    {
+      "path": "../../channel/channel-wechat"
+    },
+    {
+      "path": "../../channel/voice-gemini"
+    },
+    {
+      "path": "../../transport/transport-http"
+    },
+    {
+      "path": "../../transport/transport-ipc"
+    },
+    {
+      "path": "../../core/infra"
+    }
+  ]
+}

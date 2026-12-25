@@ -1,0 +1,29 @@
+{
+  "name": "@agent-mesh/voice-gemini",
+  "description": "Gemini Live 语音通话",
+  "version": "7.8.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "~4.2.1"
+  },
+  "dependencies": {
+    "@agent-mesh/kernel": "7.8.0",
+    "@agent-mesh/contracts": "7.8.0",
+    "@agent-mesh/infra": "7.8.0",
+    "@agent-mesh/host": "7.8.0",
+    "@agent-mesh/sdk": "7.8.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.1"
+  }
+}

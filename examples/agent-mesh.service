@@ -1,0 +1,18 @@
+# Manual Linux deployment template. Replace every placeholder; not installed by this project.
+[Unit]
+Description=Agent Mesh
+After=network-online.target
+
+[Service]
+Type=simple
+User=REPLACE_WITH_SERVICE_USER
+WorkingDirectory=/ABS/REPO
+# Secrets live in /ABS/PRIVATE/mesh.env (next to mesh.json, mode 0600); the daemon loads it itself.
+ExecStart=/ABS/NODE /ABS/REPO/bin/agent-mesh.mjs start --config /ABS/PRIVATE/mesh.json
+Restart=on-failure
+UMask=0077
+RuntimeDirectory=agent-mesh
+RuntimeDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,92 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "./packages/core/kernel"
+    },
+    {
+      "path": "./packages/core/contracts"
+    },
+    {
+      "path": "./packages/core/store"
+    },
+    {
+      "path": "./packages/core/infra"
+    },
+    {
+      "path": "./packages/core/host"
+    },
+    {
+      "path": "./packages/core/sdk"
+    },
+    {
+      "path": "./packages/collab/tasks"
+    },
+    {
+      "path": "./packages/collab/delegation"
+    },
+    {
+      "path": "./packages/collab/models"
+    },
+    {
+      "path": "./packages/collab/dispatch"
+    },
+    {
+      "path": "./packages/collab/notify"
+    },
+    {
+      "path": "./packages/collab/library"
+    },
+    {
+      "path": "./packages/device/shell"
+    },
+    {
+      "path": "./packages/assistant/automation"
+    },
+    {
+      "path": "./packages/assistant/brain"
+    },
+    {
+      "path": "./packages/assistant/assistant"
+    },
+    {
+      "path": "./packages/adapter/adapter-kit"
+    },
+    {
+      "path": "./packages/adapter/adapter-t3"
+    },
+    {
+      "path": "./packages/adapter/adapter-caller"
+    },
+    {
+      "path": "./packages/channel/channel-feishu"
+    },
+    {
+      "path": "./packages/channel/channel-wechat"
+    },
+    {
+      "path": "./packages/channel/voice-gemini"
+    },
+    {
+      "path": "./packages/transport/transport-http"
+    },
+    {
+      "path": "./packages/transport/transport-ipc"
+    },
+    {
+      "path": "./packages/transport/transport-mcp"
+    },
+    {
+      "path": "./packages/bundle/base"
+    },
+    {
+      "path": "./apps/cli"
+    },
+    {
+      "path": "./apps/web"
+    },
+    {
+      "path": "./scripts"
+    }
+  ]
+}

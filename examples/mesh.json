@@ -1,0 +1,37 @@
+{
+  "schemaVersion": "mesh.config/2",
+  "nodeId": "mac-primary",
+  "alias": "mac",
+  "stateDir": "/ABS/PRIVATE/agent-mesh-state",
+  "listen": {
+    "host": "127.0.0.1",
+    "port": 9900
+  },
+  "defaultAgent": "dsh",
+  "agents": {
+    "dsh": {
+      "plugin": "t3",
+      "host": "dsh",
+      "connector": "dsh-acp",
+      "t3InstanceId": "acpLocal_dsh",
+      "t3ProjectId": "PROJECT_ID",
+      "runtimeMode": "approval-required",
+      "skills": [
+        "coding",
+        "review"
+      ]
+    }
+  },
+  "peers": {
+    "cloud-primary": {
+      "alias": "cloud",
+      "baseUrl": "https://mesh-cloud.example.invalid",
+      "secretEnv": "MESH_TO_CLOUD",
+      "inboundSecretEnv": "MESH_FROM_CLOUD"
+    }
+  },
+  "topology": {
+    "primary": "cloud"
+  },
+  "pushTargets": []
+}

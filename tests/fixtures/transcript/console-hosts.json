@@ -1,0 +1,276 @@
+{
+ "comment": "控制台会话化归一层契约样本（合成数据）：结构取自 2026-11 各宿主 mesh.transcript/2 真实帧的字段形态（键名、type/kind/status 枚举、工具名、id 配对关系），所有自由文本、路径、命令、标识均替换为合成占位值。",
+ "dsh": [
+  {
+   "seq": 1,
+   "type": "user/message",
+   "turn": 1,
+   "ts": 1793600001000,
+   "data": {
+    "content": [
+     {
+      "type": "text",
+      "text": "示例文本"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 2,
+   "type": "turn/start",
+   "turn": 1,
+   "ts": 1793600002000,
+   "data": {}
+  },
+  {
+   "seq": 3,
+   "type": "agent/inbox/spliced",
+   "turn": 1,
+   "ts": 1793600003000,
+   "data": {
+    "target": "next-turn",
+    "start": 0,
+    "inserted": [
+     {
+      "content": [
+       {
+        "type": "text",
+        "text": "示例文本"
+       }
+      ],
+      "source": {
+       "kind": "user"
+      },
+      "role": "user",
+      "id": "id-1"
+     }
+    ]
+   }
+  },
+  {
+   "seq": 4,
+   "type": "system/message",
+   "turn": 1,
+   "ts": 1793600004000,
+   "data": {
+    "turn": 1,
+    "step": 1,
+    "message": {
+     "role": "system",
+     "content": [
+      {
+       "type": "text",
+       "text": "示例文本"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "seq": 5,
+   "type": "request/header",
+   "turn": 1,
+   "ts": 1793600005000,
+   "data": {
+    "header": {
+     "config": {
+      "model": "auto/deepseek-v4.1-flash"
+     },
+     "tools": [
+      "示例"
+     ]
+    }
+   }
+  },
+  {
+   "seq": 6,
+   "type": "request/context",
+   "turn": 1,
+   "ts": 1793600006000,
+   "data": {
+    "provider": "opencode-go",
+    "model": "deepseek-v4.1-flash",
+    "contextWindow": 400000
+   }
+  },
+  {
+   "seq": 7,
+   "type": "session/title",
+   "turn": 1,
+   "ts": 1793600007000,
+   "data": {
+    "title": "示例标题",
+    "messageSeqs": [
+     8
+    ],
+    "source": {
+     "kind": "fallback"
+    }
+   }
+  },
+  {
+   "seq": 8,
+   "type": "step/start",
+   "turn": 1,
+   "ts": 1793600008000,
+   "data": {
+    "turn": 1,
+    "step": 1
+   }
+  },
+  {
+   "seq": 9,
+   "type": "assistant/message",
+   "turn": 1,
+   "ts": 1793600009000,
+   "id": "id-2",
+   "data": {
+    "turn": 1,
+    "step": 1,
+    "message": {
+     "role": "assistant",
+     "content": [
+      {
+       "type": "reasoning",
+       "text": "示例文本"
+      },
+      {
+       "type": "tool-call",
+       "id": "id-3",
+       "name": "skill",
+       "arguments": "{\"command\": \"echo demo\"}"
+      },
+      {
+       "type": "tool-call",
+       "id": "id-4",
+       "name": "bash",
+       "arguments": "{\"command\": \"echo demo\"}"
+      }
+     ],
+     "source": {
+      "kind": "model",
+      "provider": "opencode-go",
+      "model": "deepseek-v4.1-flash"
+     },
+     "id": "id-5"
+    },
+    "usage": {
+     "inputTokens": 18932,
+     "outputTokens": 439,
+     "totalTokens": 19371
+    }
+   }
+  },
+  {
+   "seq": 10,
+   "type": "tool/call",
+   "turn": 1,
+   "ts": 1793600010000,
+   "id": "id-3",
+   "nativeType": "tool/call",
+   "data": {
+    "turn": 1,
+    "step": 1,
+    "callId": "id-3",
+    "name": "skill",
+    "arguments": "{\"command\": \"echo demo\"}"
+   }
+  },
+  {
+   "seq": 11,
+   "type": "job/registered",
+   "turn": 1,
+   "ts": 1793600011000,
+   "data": {
+    "jobId": "id-6",
+    "owner": "id-7",
+    "kind": "bash",
+    "label": "echo demo",
+    "startedAt": 1793426480666,
+    "toolCall": {
+     "callId": "id-4",
+     "rootCallId": "id-4"
+    }
+   }
+  },
+  {
+   "seq": 12,
+   "type": "tool/result",
+   "turn": 1,
+   "ts": 1793600012000,
+   "id": "id-3",
+   "nativeType": "tool/result",
+   "data": {
+    "turn": 1,
+    "step": 1,
+    "message": {
+     "role": "tool",
+     "source": {
+      "kind": "tool",
+      "callId": "id-3"
+     },
+     "toolCallId": "id-3",
+     "content": [
+      {
+       "type": "text",
+       "text": "示例文本"
+      }
+     ],
+     "isError": false,
+     "id": "id-8"
+    }
+   }
+  },
+  {
+   "seq": 13,
+   "type": "job/settled",
+   "turn": 1,
+   "ts": 1793600013000,
+   "data": {
+    "jobId": "id-6",
+    "owner": "id-7",
+    "kind": "bash",
+    "label": "echo demo",
+    "startedAt": 1793426480666,
+    "toolCall": {
+     "callId": "id-4",
+     "rootCallId": "id-4"
+    },
+    "finishedAt": 1793426481948,
+    "status": "completed",
+    "cause": "示例",
+    "producerReported": true,
+    "detail": "示例"
+   }
+  },
+  {
+   "seq": 14,
+   "type": "assistant/attempt",
+   "turn": 1,
+   "ts": 1793600014000,
+   "data": {
+    "turn": 1,
+    "step": 1
+   }
+  },
+  {
+   "seq": 15,
+   "type": "step/end",
+   "turn": 1,
+   "ts": 1793600015000,
+   "data": {
+    "turn": 1,
+    "step": 1
+   }
+  },
+  {
+   "seq": 16,
+   "type": "turn/end",
+   "turn": 1,
+   "ts": 1793600016000,
+   "data": {
+    "reason": "TASK_STATE_COMPLETED"
+   }
+  }
+ ]
+}
